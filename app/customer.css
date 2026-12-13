@@ -1,0 +1,5004 @@
+/* ==========================================
+   VOLTRIDE - CUSTOMER DASHBOARD
+========================================== */
+
+/* ==========================================
+   1. THEME VARIABLES
+========================================== */
+
+.vcd-app {
+  --vcd-green: #15803d;
+  --vcd-green-hover: #166534;
+  --vcd-green-light: #22c55e;
+  --vcd-green-soft: rgba(22, 163, 74, 0.09);
+  --vcd-green-border: rgba(22, 163, 74, 0.2);
+
+  --vcd-bg: #f5f8f6;
+  --vcd-surface: #ffffff;
+  --vcd-surface-secondary: #f5f8f6;
+  --vcd-surface-hover: #edf3ef;
+  --vcd-glass: rgba(255, 255, 255, 0.88);
+
+  --vcd-text: #142019;
+  --vcd-muted: #68776d;
+  --vcd-subtle: #84948a;
+  --vcd-border: #e0e9e3;
+
+  --vcd-blue: #2563eb;
+  --vcd-blue-soft: rgba(37, 99, 235, 0.09);
+
+  --vcd-purple: #9333ea;
+  --vcd-purple-soft: rgba(147, 51, 234, 0.09);
+
+  --vcd-orange: #b45309;
+  --vcd-orange-soft: rgba(217, 119, 6, 0.1);
+
+  --vcd-danger: #dc2626;
+  --vcd-danger-soft: rgba(220, 38, 38, 0.08);
+
+  --vcd-shadow-sm: 0 3px 12px rgba(20, 40, 25, 0.035);
+  --vcd-shadow: 0 8px 30px rgba(20, 40, 25, 0.06);
+  --vcd-shadow-lg: 0 20px 60px rgba(20, 40, 25, 0.14);
+
+  --vcd-sidebar-width: 260px;
+  --vcd-header-height: 76px;
+  --vcd-radius: 16px;
+  --vcd-transition: 250ms ease;
+
+  color-scheme: light;
+}
+
+/* ==========================================
+   2. DARK MODE
+========================================== */
+
+.vcd-app.dark {
+  --vcd-green: #4ade80;
+  --vcd-green-hover: #22c55e;
+  --vcd-green-light: #86efac;
+  --vcd-green-soft: rgba(34, 197, 94, 0.09);
+  --vcd-green-border: rgba(34, 197, 94, 0.2);
+
+  --vcd-bg: #07110c;
+  --vcd-surface: #0f1b13;
+  --vcd-surface-secondary: #0a150e;
+  --vcd-surface-hover: #17271c;
+  --vcd-glass: rgba(15, 27, 19, 0.88);
+
+  --vcd-text: #edf5ef;
+  --vcd-muted: #98aa9d;
+  --vcd-subtle: #84988a;
+  --vcd-border: #23362a;
+
+  --vcd-blue: #60a5fa;
+  --vcd-blue-soft: rgba(59, 130, 246, 0.12);
+
+  --vcd-purple: #c084fc;
+  --vcd-purple-soft: rgba(168, 85, 247, 0.12);
+
+  --vcd-orange: #fbbf24;
+  --vcd-orange-soft: rgba(245, 158, 11, 0.1);
+
+  --vcd-danger: #f87171;
+  --vcd-danger-soft: rgba(239, 68, 68, 0.1);
+
+  --vcd-shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.12);
+  --vcd-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --vcd-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+  color-scheme: dark;
+}
+
+/* ==========================================
+   3. APPLICATION
+========================================== */
+
+.vcd-app {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--vcd-bg);
+  color: var(--vcd-text);
+  transition:
+    background var(--vcd-transition),
+    color var(--vcd-transition);
+}
+
+.vcd-app.sidebar-collapsed {
+  --vcd-sidebar-width: 82px;
+}
+
+.vcd-app *,
+.vcd-app *::before,
+.vcd-app *::after {
+  box-sizing: border-box;
+}
+
+.vcd-app button,
+.vcd-app input,
+.vcd-app select,
+.vcd-app textarea {
+  font-family: inherit;
+}
+
+.vcd-app button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vcd-app button:disabled {
+  cursor: not-allowed;
+}
+
+.vcd-app button:focus-visible,
+.vcd-app input:focus-visible,
+.vcd-app select:focus-visible,
+.vcd-app textarea:focus-visible {
+  outline: 2px solid var(--vcd-green);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   4. ANIMATED BACKGROUND
+========================================== */
+
+.vcd-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.vcd-background-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      rgba(34, 197, 94, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34, 197, 94, 0.025) 1px,
+      transparent 1px
+    );
+  background-size: 55px 55px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 90%
+  );
+}
+
+.vcd-background-orb {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(110px);
+  animation: vcdOrbMove 18s ease-in-out infinite;
+}
+
+.vcd-background-orb.orb-one {
+  top: -200px;
+  right: -100px;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.vcd-background-orb.orb-two {
+  bottom: -180px;
+  left: 10%;
+  background: rgba(16, 185, 129, 0.08);
+  animation-delay: -6s;
+}
+
+.vcd-background-orb.orb-three {
+  top: 40%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  background: rgba(34, 197, 94, 0.05);
+  animation-delay: -12s;
+}
+
+.vcd-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vcd-particles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--vcd-green);
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: vcdParticle 8s ease-in-out infinite;
+}
+
+/* ==========================================
+   5. SIDEBAR
+========================================== */
+
+.vcd-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+
+  display: flex;
+  flex-direction: column;
+
+  width: var(--vcd-sidebar-width);
+  padding: 24px 16px 16px;
+
+  background: var(--vcd-glass);
+  border-right: 1px solid var(--vcd-border);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background var(--vcd-transition);
+}
+
+.vcd-sidebar.expanded {
+  width: 260px;
+}
+
+.vcd-sidebar.collapsed {
+  width: 82px;
+}
+
+.vcd-overlay {
+  display: none;
+}
+
+/* ==========================================
+   6. SIDEBAR BRAND
+========================================== */
+
+.vcd-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 5px;
+  margin-bottom: 38px;
+}
+
+.vcd-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: linear-gradient(145deg, #4ade80, #16a34a);
+  border-radius: 14px;
+  color: #052e16;
+
+  box-shadow: 0 7px 20px rgba(34, 197, 94, 0.2);
+  transition: transform var(--vcd-transition);
+}
+
+.vcd-logo:hover {
+  transform: rotate(-7deg) scale(1.05);
+}
+
+.vcd-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.vcd-brand-text strong,
+.vcd-brand-text h1,
+.vcd-brand-text h2 {
+  color: var(--vcd-text);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.vcd-brand-text strong span,
+.vcd-brand-text h1 span,
+.vcd-brand-text h2 span {
+  color: var(--vcd-green);
+}
+
+.vcd-brand-text small,
+.vcd-brand-text p {
+  margin-top: 4px;
+  color: var(--vcd-muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.vcd-mobile-close {
+  display: none;
+}
+
+/* ==========================================
+   7. SIDEBAR NAVIGATION
+========================================== */
+
+.vcd-sidebar-section {
+  margin-bottom: 25px;
+}
+
+.vcd-menu-label {
+  display: block;
+  padding: 0 12px;
+  margin-bottom: 12px;
+
+  color: var(--vcd-subtle);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.vcd-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vcd-nav button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 13px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  color: var(--vcd-muted);
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+
+  transition:
+    color var(--vcd-transition),
+    background var(--vcd-transition),
+    border-color var(--vcd-transition),
+    transform var(--vcd-transition);
+}
+
+.vcd-nav button > svg:first-child {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.vcd-nav button:hover {
+  background: var(--vcd-surface-hover);
+  color: var(--vcd-text);
+  transform: translateX(2px);
+}
+
+.vcd-nav button.active {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+  font-weight: 700;
+}
+
+.vcd-nav button.active::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: -1px;
+  width: 3px;
+  background: var(--vcd-green);
+  border-radius: 0 4px 4px 0;
+}
+
+.vcd-nav-chevron {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+}
+
+/* ==========================================
+   8. COLLAPSED SIDEBAR
+========================================== */
+
+.vcd-sidebar.collapsed {
+  padding-right: 13px;
+  padding-left: 13px;
+}
+
+.vcd-sidebar.collapsed .vcd-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.vcd-sidebar.collapsed .vcd-brand-text,
+.vcd-sidebar.collapsed .vcd-menu-label,
+.vcd-sidebar.collapsed .vcd-nav button > span,
+.vcd-sidebar.collapsed .vcd-nav-chevron,
+.vcd-sidebar.collapsed .vcd-eco-card,
+.vcd-sidebar.collapsed .vcd-sidebar-footer {
+  display: none;
+}
+
+.vcd-sidebar.collapsed .vcd-nav button {
+  justify-content: center;
+  gap: 0;
+  padding: 12px;
+}
+
+.vcd-sidebar.collapsed .vcd-nav button > svg {
+  width: 21px;
+  height: 21px;
+}
+
+.vcd-sidebar.collapsed .vcd-nav button:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   9. ECO SIDEBAR CARD
+========================================== */
+
+.vcd-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.vcd-eco-card {
+  position: relative;
+  isolation: isolate;
+
+  padding: 17px;
+
+  background: linear-gradient(
+    145deg,
+    var(--vcd-green-soft),
+    transparent
+  );
+
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.vcd-eco-decoration {
+  position: absolute;
+  top: -45px;
+  right: -45px;
+  z-index: -1;
+
+  width: 130px;
+  height: 130px;
+
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 20px var(--vcd-green-soft),
+    0 0 0 40px var(--vcd-green-soft);
+}
+
+.vcd-eco-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 37px;
+  height: 37px;
+  margin-bottom: 12px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 11px;
+  color: var(--vcd-green);
+}
+
+.vcd-eco-card h3,
+.vcd-eco-card strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vcd-eco-card p {
+  margin-top: 7px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.vcd-eco-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 14px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--vcd-green-border);
+  color: var(--vcd-green);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.vcd-sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 18px;
+
+  color: var(--vcd-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.vcd-system-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: vcdPulse 2s infinite;
+}
+
+/* ==========================================
+   10. MAIN LAYOUT
+========================================== */
+
+.vcd-main {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin-left: var(--vcd-sidebar-width);
+
+  transition: margin-left 300ms cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
+}
+
+/* ==========================================
+   11. HEADER
+========================================== */
+
+.vcd-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  min-height: var(--vcd-header-height);
+  padding: 14px 28px;
+
+  background: var(--vcd-glass);
+  border-bottom: 1px solid var(--vcd-border);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.vcd-header-left,
+.vcd-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.vcd-header-actions {
+  flex-shrink: 0;
+}
+
+.vcd-header-divider {
+  width: 1px;
+  height: 30px;
+  background: var(--vcd-border);
+}
+
+.vcd-header-title {
+  min-width: 0;
+}
+
+.vcd-header-title h1,
+.vcd-header-title h2,
+.vcd-header-title strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vcd-header-title p,
+.vcd-header-title small {
+  display: block;
+  margin-top: 3px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================
+   12. HEADER BUTTONS
+========================================== */
+
+.vcd-icon-button,
+.vcd-theme-button,
+.vcd-notification-button {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  padding: 0;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 11px;
+  color: var(--vcd-muted);
+
+  transition:
+    color var(--vcd-transition),
+    background var(--vcd-transition),
+    border-color var(--vcd-transition),
+    transform var(--vcd-transition);
+}
+
+.vcd-icon-button:hover,
+.vcd-theme-button:hover,
+.vcd-notification-button:hover {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+  transform: translateY(-2px);
+}
+
+.vcd-icon-button:active,
+.vcd-theme-button:active,
+.vcd-notification-button:active {
+  transform: scale(0.95);
+}
+
+.vcd-icon-button svg,
+.vcd-theme-button svg,
+.vcd-notification-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.vcd-menu-toggle {
+  background: transparent;
+}
+
+.vcd-theme-button svg {
+  animation: vcdScaleIn 0.3s ease;
+}
+
+.vcd-notification-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+
+  width: 8px;
+  height: 8px;
+
+  background: #22c55e;
+  border: 2px solid var(--vcd-surface);
+  border-radius: 50%;
+}
+
+/* ==========================================
+   13. PROFILE TRIGGER
+========================================== */
+
+.vcd-profile-dropdown {
+  position: relative;
+}
+
+.vcd-profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 5px 9px 5px 5px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  color: var(--vcd-text);
+  text-align: left;
+
+  transition:
+    background var(--vcd-transition),
+    border-color var(--vcd-transition);
+}
+
+.vcd-profile-trigger:hover,
+.vcd-profile-trigger.active {
+  background: var(--vcd-surface-hover);
+  border-color: var(--vcd-border);
+}
+
+.vcd-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  background: linear-gradient(145deg, #4ade80, #16a34a);
+  border: 1px solid rgba(134, 239, 172, 0.3);
+  border-radius: 11px;
+
+  color: #052e16;
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.vcd-avatar.large {
+  width: 46px;
+  height: 46px;
+  font-size: 19px;
+}
+
+.vcd-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcd-profile-trigger-info {
+  display: flex;
+  flex-direction: column;
+  max-width: 135px;
+  min-width: 0;
+}
+
+.vcd-profile-trigger-info strong {
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vcd-profile-trigger-info small {
+  margin-top: 3px;
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-profile-trigger > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--vcd-muted);
+  transition: transform var(--vcd-transition);
+}
+
+.vcd-profile-trigger .rotate {
+  transform: rotate(180deg);
+}
+
+/* ==========================================
+   14. PROFILE DROPDOWN
+========================================== */
+
+.vcd-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 80;
+
+  width: 265px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 16px;
+  box-shadow: var(--vcd-shadow-lg);
+
+  transform-origin: top right;
+  animation: vcdDropdown 0.2s ease both;
+}
+
+.vcd-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 10px;
+}
+
+.vcd-dropdown-header > div:last-child {
+  min-width: 0;
+}
+
+.vcd-dropdown-header strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.vcd-dropdown-header p,
+.vcd-dropdown-header small {
+  display: block;
+  margin-top: 4px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.vcd-member-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  width: fit-content;
+  margin-top: 6px;
+  padding: 5px 9px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 20px;
+
+  color: var(--vcd-green);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.vcd-dropdown-divider {
+  height: 1px;
+  margin: 7px 0;
+  background: var(--vcd-border);
+}
+
+.vcd-dropdown-label {
+  display: block;
+  padding: 7px 10px;
+  color: var(--vcd-subtle);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.vcd-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  width: 100%;
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+
+  transition:
+    background var(--vcd-transition),
+    color var(--vcd-transition);
+}
+
+.vcd-dropdown-item:hover {
+  background: var(--vcd-surface-hover);
+}
+
+.vcd-dropdown-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  background: var(--vcd-surface-secondary);
+  border-radius: 9px;
+  color: var(--vcd-muted);
+}
+
+.vcd-dropdown-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vcd-dropdown-item.danger {
+  color: var(--vcd-danger);
+}
+
+.vcd-dropdown-item.danger:hover,
+.vcd-dropdown-item.danger .vcd-dropdown-icon {
+  background: var(--vcd-danger-soft);
+  color: var(--vcd-danger);
+}
+
+/* ==========================================
+   15. CONTENT AREA
+========================================== */
+
+.vcd-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  width: 100%;
+  max-width: 1700px;
+  min-width: 0;
+
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.vcd-page-transition {
+  min-width: 0;
+  animation: vcdPageEnter 0.4s ease both;
+}
+
+/* ==========================================
+   16. WELCOME SECTION
+========================================== */
+
+.vcd-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.vcd-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-bottom: 8px;
+
+  color: var(--vcd-green);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.vcd-welcome h1,
+.vcd-welcome h2 {
+  color: var(--vcd-text);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.vcd-welcome p {
+  margin-top: 8px;
+  color: var(--vcd-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.vcd-date-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+  padding: 11px 14px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 11px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  font-weight: 550;
+
+  box-shadow: var(--vcd-shadow-sm);
+}
+
+.vcd-date-badge svg {
+  color: var(--vcd-green);
+}
+
+/* ==========================================
+   17. HERO BANNER
+========================================== */
+
+.vcd-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 285px;
+  margin-bottom: 25px;
+  padding: 34px;
+
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(74, 222, 128, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(
+      120deg,
+      #082719,
+      #10452a 65%,
+      #0b2c1a
+    );
+
+  border: 1px solid rgba(74, 222, 128, 0.18);
+  border-radius: 22px;
+
+  color: #f0fdf4;
+  box-shadow: var(--vcd-shadow);
+  overflow: hidden;
+}
+
+.vcd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(134, 239, 172, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(134, 239, 172, 0.04) 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+  pointer-events: none;
+}
+
+.vcd-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 65%;
+}
+
+.vcd-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 11px;
+
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  border-radius: 30px;
+
+  color: #86efac;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+}
+
+.vcd-hero-content h1,
+.vcd-hero-content h2 {
+  margin-top: 15px;
+  color: #f0fdf4;
+  font-size: clamp(27px, 3.5vw, 39px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+}
+
+.vcd-hero-content h1 span,
+.vcd-hero-content h2 span {
+  color: #86efac;
+}
+
+.vcd-hero-content p {
+  max-width: 480px;
+  margin-top: 12px;
+  color: #b4d1bf;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.vcd-hero-content > button {
+  margin-top: 22px;
+}
+
+.vcd-hero-features {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.vcd-hero-features > div,
+.vcd-hero-features > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b4d1bf;
+  font-size: 10px;
+}
+
+.vcd-hero-features svg {
+  width: 14px;
+  height: 14px;
+  color: #86efac;
+}
+
+/* ==========================================
+   18. HERO ILLUSTRATION
+========================================== */
+
+.vcd-hero-art {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 310px;
+  height: 230px;
+  flex-shrink: 0;
+}
+
+.vcd-hero-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  border: 1px solid rgba(134, 239, 172, 0.18);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.vcd-hero-ring.ring-one {
+  width: 145px;
+  height: 145px;
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.vcd-hero-ring.ring-two {
+  width: 195px;
+  height: 195px;
+  border-style: dashed;
+  animation: vcdRingRotate 35s linear infinite;
+}
+
+.vcd-hero-ring.ring-three {
+  width: 245px;
+  height: 245px;
+  border-color: rgba(134, 239, 172, 0.09);
+}
+
+.vcd-hero-bike {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #86efac;
+  filter: drop-shadow(
+    0 0 25px rgba(74, 222, 128, 0.35)
+  );
+
+  animation: vcdFloat 4s ease-in-out infinite;
+}
+
+.vcd-hero-bike svg {
+  width: 125px;
+  height: 125px;
+}
+
+.vcd-floating-icon {
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(134, 239, 172, 0.25);
+  border-radius: 13px;
+  color: #86efac;
+
+  backdrop-filter: blur(10px);
+  animation: vcdFloat 4s ease-in-out infinite;
+}
+
+.vcd-floating-icon.floating-one {
+  top: 12px;
+  right: 30px;
+}
+
+.vcd-floating-icon.floating-two {
+  bottom: 12px;
+  left: 30px;
+  animation-delay: -2s;
+}
+
+/* ==========================================
+   19. BUTTONS
+========================================== */
+
+.vcd-primary,
+.vcd-secondary {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 11px 17px;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition:
+    background var(--vcd-transition),
+    color var(--vcd-transition),
+    border-color var(--vcd-transition),
+    transform var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-primary {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  border-color: rgba(34, 197, 94, 0.15);
+  color: #052e16;
+  box-shadow: 0 5px 15px rgba(34, 197, 94, 0.12);
+}
+
+.vcd-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #86efac, #22c55e);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.23);
+}
+
+.vcd-secondary {
+  background: var(--vcd-surface);
+  border-color: var(--vcd-border);
+  color: var(--vcd-text);
+}
+
+.vcd-secondary:hover:not(:disabled),
+.vcd-secondary.selected {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+}
+
+.vcd-primary:active:not(:disabled),
+.vcd-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vcd-primary:disabled,
+.vcd-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.vcd-primary svg,
+.vcd-secondary svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.vcd-full {
+  width: 100%;
+}
+
+/* ==========================================
+   20. STATISTICS
+========================================== */
+
+.vcd-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.vcd-stat-card {
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: var(--vcd-radius);
+  box-shadow: var(--vcd-shadow-sm);
+  overflow: hidden;
+
+  transition:
+    transform var(--vcd-transition),
+    border-color var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vcd-green-border);
+  box-shadow: var(--vcd-shadow);
+}
+
+.vcd-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.vcd-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+}
+
+.vcd-stat-icon.green {
+  background: var(--vcd-green-soft);
+  color: var(--vcd-green);
+}
+
+.vcd-stat-icon.blue {
+  background: var(--vcd-blue-soft);
+  color: var(--vcd-blue);
+}
+
+.vcd-stat-icon.purple {
+  background: var(--vcd-purple-soft);
+  color: var(--vcd-purple);
+}
+
+.vcd-stat-icon.orange {
+  background: var(--vcd-orange-soft);
+  color: var(--vcd-orange);
+}
+
+.vcd-stat-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.vcd-stat-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 8px;
+  color: var(--vcd-muted);
+}
+
+.vcd-stat-card h3,
+.vcd-stat-card > strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.vcd-stat-card p {
+  margin-top: 7px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.vcd-stat-card small {
+  display: block;
+  margin-top: 9px;
+  color: var(--vcd-subtle);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   21. ACTIVE RENTAL
+========================================== */
+
+.vcd-active-rental {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+
+  margin-bottom: 26px;
+  padding: 25px;
+
+  background:
+    radial-gradient(
+      circle at right,
+      var(--vcd-green-soft),
+      transparent 65%
+    ),
+    var(--vcd-surface);
+
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 18px;
+  box-shadow: var(--vcd-shadow-sm);
+}
+
+.vcd-active-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vcd-active-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 10px;
+  margin-bottom: 12px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 30px;
+
+  color: var(--vcd-green);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.vcd-active-tag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vcd-active-info h2,
+.vcd-active-info h3 {
+  color: var(--vcd-text);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.vcd-active-info p {
+  margin-top: 7px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.vcd-active-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.vcd-active-details > div,
+.vcd-active-details > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+}
+
+.vcd-active-details svg {
+  width: 16px;
+  height: 16px;
+  color: var(--vcd-green);
+}
+
+/* ==========================================
+   22. RENTAL COUNTDOWN
+========================================== */
+
+.vcd-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 200px;
+  padding: 20px 25px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 15px;
+
+  text-align: center;
+}
+
+.vcd-countdown > span,
+.vcd-countdown > small,
+.vcd-countdown > p {
+  color: var(--vcd-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.vcd-countdown strong,
+.vcd-countdown h2,
+.vcd-countdown h3 {
+  display: block;
+  margin: 8px 0;
+
+  color: var(--vcd-green);
+  font-size: clamp(27px, 4vw, 37px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vcd-countdown svg {
+  color: var(--vcd-green);
+}
+
+.vcd-rental-progress {
+  width: 100%;
+  height: 7px;
+  margin-top: 12px;
+
+  background: var(--vcd-surface-hover);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.vcd-rental-progress > div,
+.vcd-rental-progress > span {
+  display: block;
+  height: 100%;
+
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  border-radius: 20px;
+
+  transition: width 1s linear;
+}
+
+/* ==========================================
+   23. PENDING RENTAL
+========================================== */
+
+.vcd-pending-rental {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  margin-bottom: 25px;
+  padding: 20px;
+
+  background: var(--vcd-orange-soft);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 15px;
+}
+
+.vcd-pending-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+
+  background: var(--vcd-orange-soft);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 13px;
+  color: var(--vcd-orange);
+}
+
+.vcd-pending-rental > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.vcd-pending-rental h3,
+.vcd-pending-rental strong {
+  color: var(--vcd-orange);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.vcd-pending-rental p {
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   24. SECTION HEADINGS
+========================================== */
+
+.vcd-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.vcd-section-heading h1,
+.vcd-section-heading h2 {
+  color: var(--vcd-text);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.vcd-section-heading p {
+  margin-top: 7px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.vcd-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  flex-shrink: 0;
+  padding: 5px 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--vcd-green);
+  font-size: 12px;
+  font-weight: 650;
+
+  transition:
+    color var(--vcd-transition),
+    transform var(--vcd-transition);
+}
+
+.vcd-text-button:hover {
+  color: var(--vcd-green-hover);
+  transform: translateX(2px);
+}
+
+/* ==========================================
+   25. RENTAL INFORMATION BANNER
+========================================== */
+
+.vcd-rental-banner {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+
+  margin-bottom: 24px;
+  padding: 20px;
+
+  background: linear-gradient(
+    120deg,
+    var(--vcd-green-soft),
+    var(--vcd-surface)
+  );
+
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 15px;
+}
+
+.vcd-rental-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 14px;
+  color: var(--vcd-green);
+}
+
+.vcd-rental-banner > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.vcd-rental-banner h3,
+.vcd-rental-banner strong {
+  color: var(--vcd-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.vcd-rental-banner p {
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.vcd-rental-banner-duration {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.vcd-rental-banner-duration strong {
+  color: var(--vcd-green);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.vcd-rental-banner-duration span,
+.vcd-rental-banner-duration small {
+  margin-top: 4px;
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+/* ==========================================
+   26. SEARCH AND FILTER
+========================================== */
+
+.vcd-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 17px;
+}
+
+.vcd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  flex: 1;
+  min-width: 200px;
+  max-width: 380px;
+  min-height: 44px;
+  padding: 0 13px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 11px;
+  color: var(--vcd-muted);
+
+  transition:
+    border-color var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-search:focus-within {
+  border-color: var(--vcd-green);
+  box-shadow: 0 0 0 3px var(--vcd-green-soft);
+  color: var(--vcd-green);
+}
+
+.vcd-search > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.vcd-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--vcd-text);
+  font-size: 12px;
+}
+
+.vcd-search input:focus-visible {
+  outline: none;
+}
+
+.vcd-search input::placeholder {
+  color: var(--vcd-subtle);
+}
+
+.vcd-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+
+  background: transparent;
+  border: none;
+  color: var(--vcd-muted);
+}
+
+.vcd-search button:hover {
+  color: var(--vcd-danger);
+}
+
+.vcd-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vcd-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 0 12px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 11px;
+  color: var(--vcd-muted);
+}
+
+.vcd-filter select,
+select.vcd-filter {
+  min-height: 42px;
+  padding: 8px 12px;
+
+  background: var(--vcd-surface);
+  color: var(--vcd-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.vcd-filter select {
+  border: none;
+  outline: none;
+}
+
+.vcd-filter:focus-within {
+  border-color: var(--vcd-green);
+}
+
+.vcd-result-info {
+  margin-bottom: 17px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+}
+
+.vcd-result-info strong {
+  color: var(--vcd-text);
+  font-weight: 700;
+}
+
+/* ==========================================
+   27. MOTOR GRID
+========================================== */
+
+.vcd-motor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.vcd-motor-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 17px;
+  box-shadow: var(--vcd-shadow-sm);
+  overflow: hidden;
+
+  transition:
+    transform var(--vcd-transition),
+    border-color var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-motor-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vcd-green-border);
+  box-shadow: var(--vcd-shadow);
+}
+
+/* ==========================================
+   28. MOTOR IMAGE
+========================================== */
+
+.vcd-motor-image {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 190px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      var(--vcd-green-soft),
+      transparent 70%
+    ),
+    var(--vcd-surface-secondary);
+
+  border-bottom: 1px solid var(--vcd-border);
+  overflow: hidden;
+}
+
+.vcd-motor-circle {
+  position: absolute;
+  z-index: -1;
+
+  width: 125px;
+  height: 125px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 18px var(--vcd-green-soft),
+    0 0 0 35px var(--vcd-green-soft);
+}
+
+.vcd-motor-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.vcd-motor-card:hover .vcd-motor-photo {
+  transform: scale(1.05);
+}
+
+.vcd-motor-symbol {
+  position: relative;
+  color: var(--vcd-green);
+  animation: vcdFloat 5s ease-in-out infinite;
+}
+
+.vcd-motor-symbol svg {
+  width: 90px;
+  height: 90px;
+}
+
+.vcd-motor-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 8px;
+
+  background: var(--vcd-glass);
+  border: 1px solid var(--vcd-border);
+  border-radius: 20px;
+
+  color: var(--vcd-text);
+  font-size: 10px;
+  font-weight: 650;
+
+  backdrop-filter: blur(10px);
+}
+
+.vcd-motor-code {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+
+  padding: 5px 9px;
+
+  background: var(--vcd-glass);
+  border: 1px solid var(--vcd-border);
+  border-radius: 7px;
+
+  color: var(--vcd-muted);
+  font-size: 10px;
+  font-weight: 650;
+
+  backdrop-filter: blur(10px);
+}
+
+/* ==========================================
+   29. MOTOR INFORMATION
+========================================== */
+
+.vcd-motor-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 19px;
+}
+
+.vcd-motor-content h2,
+.vcd-motor-content h3 {
+  color: var(--vcd-text);
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+  overflow-wrap: anywhere;
+}
+
+.vcd-motor-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-top: 8px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+}
+
+.vcd-motor-location svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--vcd-green);
+}
+
+.vcd-motor-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  min-height: 37px;
+  margin-top: 11px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow: hidden;
+}
+
+/* ==========================================
+   30. MOTOR SPECIFICATIONS
+========================================== */
+
+.vcd-motor-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 17px;
+}
+
+.vcd-motor-specs > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+  padding: 11px 5px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.vcd-motor-specs svg {
+  width: 18px;
+  height: 18px;
+  color: var(--vcd-green);
+}
+
+.vcd-motor-specs strong {
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.vcd-motor-specs small,
+.vcd-motor-specs span {
+  color: var(--vcd-muted);
+  font-size: 9px;
+}
+
+/* ==========================================
+   31. BATTERY PROGRESS
+========================================== */
+
+.vcd-battery {
+  margin-top: 17px;
+  margin-bottom: 17px;
+}
+
+.vcd-battery-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 8px;
+
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-battery-label strong {
+  color: var(--vcd-text);
+  font-weight: 700;
+}
+
+.vcd-battery-track {
+  width: 100%;
+  height: 6px;
+
+  background: var(--vcd-surface-hover);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.vcd-battery-track > div,
+.vcd-battery-track > span {
+  display: block;
+  height: 100%;
+
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  border-radius: 20px;
+  transition: width 0.6s ease;
+}
+
+/* ==========================================
+   32. MOTOR PRICE AND RENTAL BUTTON
+========================================== */
+
+.vcd-motor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 17px;
+
+  border-top: 1px solid var(--vcd-border);
+}
+
+.vcd-motor-price {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.vcd-motor-price strong {
+  color: var(--vcd-green);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.vcd-motor-price span,
+.vcd-motor-price small {
+  margin-top: 3px;
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-motor-footer .vcd-primary,
+.vcd-motor-footer .vcd-secondary {
+  min-height: 39px;
+  padding: 10px 13px;
+  font-size: 11px;
+}
+
+/* ==========================================
+   33. STATUS BADGES
+========================================== */
+
+.vcd-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  width: fit-content;
+  padding: 6px 9px;
+
+  border: 1px solid transparent;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vcd-status.success,
+.vcd-motor-status.available {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+}
+
+.vcd-status.info,
+.vcd-motor-status.rented {
+  background: var(--vcd-blue-soft);
+  border-color: rgba(59, 130, 246, 0.15);
+  color: var(--vcd-blue);
+}
+
+.vcd-status.warning,
+.vcd-motor-status.maintenance {
+  background: var(--vcd-orange-soft);
+  border-color: rgba(245, 158, 11, 0.15);
+  color: var(--vcd-orange);
+}
+
+.vcd-status.danger,
+.vcd-motor-status.unavailable {
+  background: var(--vcd-danger-soft);
+  border-color: rgba(239, 68, 68, 0.15);
+  color: var(--vcd-danger);
+}
+
+.vcd-status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.vcd-motor-status .vcd-status {
+  padding: 3px 6px;
+}
+
+/* ==========================================
+   34. PANELS
+========================================== */
+
+.vcd-panel {
+  min-width: 0;
+  padding: 23px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: var(--vcd-radius);
+  box-shadow: var(--vcd-shadow-sm);
+}
+
+.vcd-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.vcd-panel-heading > div {
+  min-width: 0;
+}
+
+.vcd-panel-heading h2,
+.vcd-panel-heading h3 {
+  color: var(--vcd-text);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.vcd-panel-heading p {
+  margin-top: 5px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.vcd-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 6px 10px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 20px;
+
+  color: var(--vcd-green);
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   35. RENTAL HISTORY SUMMARY
+========================================== */
+
+.vcd-history-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vcd-history-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  min-width: 0;
+  padding: 20px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 15px;
+  box-shadow: var(--vcd-shadow-sm);
+
+  transition:
+    transform var(--vcd-transition),
+    border-color var(--vcd-transition);
+}
+
+.vcd-history-stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--vcd-green-border);
+}
+
+.vcd-history-stat > svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--vcd-green);
+}
+
+.vcd-history-stat strong,
+.vcd-history-stat h3 {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.vcd-history-stat p,
+.vcd-history-stat small,
+.vcd-history-stat span {
+  display: block;
+  margin-top: 5px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+}
+
+/* ==========================================
+   36. HISTORY TABLE
+========================================== */
+
+.vcd-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vcd-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.vcd-table thead {
+  background: var(--vcd-surface-secondary);
+}
+
+.vcd-table th {
+  padding: 13px 15px;
+
+  color: var(--vcd-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.vcd-table th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.vcd-table th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+.vcd-table td {
+  padding: 15px;
+
+  border-bottom: 1px solid var(--vcd-border);
+  color: var(--vcd-text);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.vcd-table tbody tr {
+  transition: background var(--vcd-transition);
+}
+
+.vcd-table tbody tr:hover {
+  background: var(--vcd-surface-hover);
+}
+
+.vcd-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.vcd-table td strong {
+  font-weight: 650;
+}
+
+.vcd-table td small {
+  display: block;
+  margin-top: 4px;
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-table-motor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vcd-table-motor-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 10px;
+  color: var(--vcd-green);
+}
+
+.vcd-table-motor-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.vcd-table-motor strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 12px;
+}
+
+.vcd-table-motor small {
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-price-text {
+  color: var(--vcd-green);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   37. PROFILE LAYOUT
+========================================== */
+
+.vcd-profile-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.vcd-profile-card {
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 18px;
+  box-shadow: var(--vcd-shadow-sm);
+  overflow: hidden;
+}
+
+.vcd-profile-cover {
+  position: relative;
+  height: 125px;
+
+  background:
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(134, 239, 172, 0.2),
+      transparent 60%
+    ),
+    linear-gradient(135deg, #052e16, #166534);
+
+  overflow: hidden;
+}
+
+.vcd-profile-cover-decoration {
+  position: absolute;
+  top: -55px;
+  right: -25px;
+
+  width: 180px;
+  height: 180px;
+
+  border: 1px solid rgba(134, 239, 172, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 25px rgba(134, 239, 172, 0.04),
+    0 0 0 50px rgba(134, 239, 172, 0.025);
+}
+
+.vcd-profile-card-content {
+  position: relative;
+  padding: 0 22px 23px;
+  text-align: center;
+}
+
+.vcd-avatar-xl {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 86px;
+  height: 86px;
+  margin: -43px auto 16px;
+
+  background: linear-gradient(145deg, #4ade80, #16a34a);
+  border: 5px solid var(--vcd-surface);
+  border-radius: 25px;
+
+  color: #052e16;
+  font-size: 35px;
+  font-weight: 800;
+
+  box-shadow: var(--vcd-shadow);
+  overflow: hidden;
+}
+
+.vcd-avatar-xl img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcd-profile-card-content h2,
+.vcd-profile-card-content h3 {
+  color: var(--vcd-text);
+  font-size: 19px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.vcd-profile-card-content > p {
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.vcd-profile-card-content .vcd-member-badge {
+  margin-top: 13px;
+}
+
+/* ==========================================
+   38. PROFILE STATISTICS
+========================================== */
+
+.vcd-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  margin-top: 23px;
+  padding: 17px 0;
+
+  border-top: 1px solid var(--vcd-border);
+  border-bottom: 1px solid var(--vcd-border);
+}
+
+.vcd-profile-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vcd-profile-stats > div + div {
+  border-left: 1px solid var(--vcd-border);
+}
+
+.vcd-profile-stats strong {
+  color: var(--vcd-green);
+  font-size: 21px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.vcd-profile-stats span,
+.vcd-profile-stats small {
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+/* ==========================================
+   39. PROFILE INFORMATION
+========================================== */
+
+.vcd-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  margin-top: 20px;
+  text-align: left;
+}
+
+.vcd-profile-info > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.vcd-profile-info svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--vcd-green);
+}
+
+.vcd-profile-info small {
+  display: block;
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-profile-info strong {
+  display: block;
+  margin-top: 4px;
+
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.vcd-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ==========================================
+   40. FORM GROUPS
+========================================== */
+
+.vcd-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  margin-bottom: 17px;
+}
+
+.vcd-form-group label {
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.vcd-form-group small {
+  color: var(--vcd-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.vcd-form-group > input,
+.vcd-form-group > select,
+.vcd-form-group > textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 13px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 10px;
+  outline: none;
+
+  color: var(--vcd-text);
+  font-size: 12px;
+
+  transition:
+    border-color var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-form-group textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.vcd-form-group > input:focus,
+.vcd-form-group > select:focus,
+.vcd-form-group > textarea:focus {
+  border-color: var(--vcd-green);
+  box-shadow: 0 0 0 3px var(--vcd-green-soft);
+}
+
+.vcd-form-group input:disabled,
+.vcd-form-group select:disabled,
+.vcd-form-group textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.vcd-form-group input::placeholder,
+.vcd-form-group textarea::placeholder {
+  color: var(--vcd-subtle);
+}
+
+/* ==========================================
+   41. INPUT WRAPPER
+========================================== */
+
+.vcd-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 10px;
+  color: var(--vcd-muted);
+
+  transition:
+    border-color var(--vcd-transition),
+    box-shadow var(--vcd-transition);
+}
+
+.vcd-input-wrapper:focus-within {
+  border-color: var(--vcd-green);
+  box-shadow: 0 0 0 3px var(--vcd-green-soft);
+  color: var(--vcd-green);
+}
+
+.vcd-input-wrapper svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.vcd-input-wrapper input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 10px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--vcd-text);
+  font-size: 12px;
+}
+
+.vcd-input-wrapper input:focus-visible {
+  outline: none;
+}
+
+.vcd-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid var(--vcd-border);
+}
+
+/* ==========================================
+   42. PROFILE PREFERENCES
+========================================== */
+
+.vcd-preference-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 16px 0;
+  border-bottom: 1px solid var(--vcd-border);
+}
+
+.vcd-preference-row:last-child {
+  border-bottom: none;
+}
+
+.vcd-preference-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  background: var(--vcd-green-soft);
+  border-radius: 11px;
+  color: var(--vcd-green);
+}
+
+.vcd-preference-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vcd-preference-info strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.vcd-preference-info p {
+  margin-top: 5px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   43. THEME SWITCH
+========================================== */
+
+.vcd-switch {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+
+  width: 43px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 3px;
+
+  background: var(--vcd-border);
+  border: none;
+  border-radius: 30px;
+
+  transition: background var(--vcd-transition);
+}
+
+.vcd-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+
+  width: 18px;
+  height: 18px;
+
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+
+  transition: transform var(--vcd-transition);
+}
+
+.vcd-switch > span {
+  display: none;
+}
+
+.vcd-switch.active {
+  background: #22c55e;
+}
+
+.vcd-switch.active::after {
+  transform: translateX(19px);
+}
+
+/* ==========================================
+   44. DANGER ZONE
+========================================== */
+
+.vcd-danger-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  padding: 21px;
+
+  background: var(--vcd-danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.17);
+  border-radius: 15px;
+}
+
+.vcd-danger-panel h2,
+.vcd-danger-panel h3 {
+  color: var(--vcd-danger);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.vcd-danger-panel p {
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.vcd-danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 41px;
+  padding: 10px 15px;
+
+  background: var(--vcd-danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
+
+  color: var(--vcd-danger);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  transition:
+    background var(--vcd-transition),
+    color var(--vcd-transition),
+    transform var(--vcd-transition);
+}
+
+.vcd-danger-button:hover:not(:disabled) {
+  background: #dc2626;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.vcd-danger-button:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   45. MODAL OVERLAY
+========================================== */
+
+.vcd-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 10, 5, 0.65);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  overflow-y: auto;
+  animation: vcdFadeIn 0.2s ease both;
+}
+
+.vcd-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+
+  padding: 25px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 20px;
+
+  color: var(--vcd-text);
+  box-shadow: var(--vcd-shadow-lg);
+  overflow-y: auto;
+
+  animation: vcdModalEnter 0.3s cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  ) both;
+}
+
+.vcd-rental-modal {
+  max-width: 540px;
+}
+
+/* ==========================================
+   46. MODAL HEADING
+========================================== */
+
+.vcd-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 23px;
+}
+
+.vcd-modal-heading h2,
+.vcd-modal-heading h3 {
+  color: var(--vcd-text);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.vcd-modal-heading p {
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.vcd-modal-heading button {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   47. CHECKOUT STEPS
+========================================== */
+
+.vcd-checkout-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 25px;
+  padding: 15px 10px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 13px;
+}
+
+.vcd-checkout-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vcd-checkout-step > span:first-child,
+.vcd-checkout-step > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 50%;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.vcd-checkout-step.active,
+.vcd-checkout-step.completed {
+  color: var(--vcd-green);
+}
+
+.vcd-checkout-step.active > span:first-child,
+.vcd-checkout-step.active > div:first-child {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+}
+
+.vcd-checkout-step.completed > span:first-child,
+.vcd-checkout-step.completed > div:first-child {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #052e16;
+}
+
+.vcd-step-line {
+  width: 45px;
+  height: 1px;
+  background: var(--vcd-border);
+}
+
+/* ==========================================
+   48. SELECTED MOTOR
+========================================== */
+
+.vcd-modal-motor {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-bottom: 24px;
+  padding: 15px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 14px;
+}
+
+.vcd-modal-motor-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 12px;
+
+  color: var(--vcd-green);
+  overflow: hidden;
+}
+
+.vcd-modal-motor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vcd-modal-motor-image svg {
+  width: 42px;
+  height: 42px;
+}
+
+.vcd-modal-motor > div:last-child {
+  min-width: 0;
+}
+
+.vcd-modal-motor h3,
+.vcd-modal-motor strong {
+  display: block;
+  color: var(--vcd-text);
+  font-size: 16px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.vcd-modal-motor p,
+.vcd-modal-motor small {
+  display: block;
+  margin-top: 6px;
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   49. RENTAL DURATION
+========================================== */
+
+.vcd-field-label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--vcd-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vcd-field-description {
+  margin-bottom: 15px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.vcd-duration {
+  margin-bottom: 24px;
+}
+
+.vcd-duration-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.vcd-duration-options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 5px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 12px;
+
+  color: var(--vcd-muted);
+  font-size: 11px;
+  font-weight: 600;
+
+  transition:
+    background var(--vcd-transition),
+    border-color var(--vcd-transition),
+    color var(--vcd-transition),
+    transform var(--vcd-transition);
+}
+
+.vcd-duration-options button strong {
+  color: var(--vcd-text);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.vcd-duration-options button small,
+.vcd-duration-options button span {
+  font-size: 10px;
+}
+
+.vcd-duration-options button:hover:not(:disabled) {
+  border-color: var(--vcd-green-border);
+  background: var(--vcd-green-soft);
+  transform: translateY(-2px);
+}
+
+.vcd-duration-options button.active {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green);
+  color: var(--vcd-green);
+  box-shadow: 0 0 0 2px var(--vcd-green-soft);
+}
+
+.vcd-duration-options button.active strong {
+  color: var(--vcd-green);
+}
+
+/* ==========================================
+   50. RENTAL SUMMARY
+========================================== */
+
+.vcd-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  margin-bottom: 22px;
+  padding: 19px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-border);
+  border-radius: 13px;
+}
+
+.vcd-summary h3 {
+  margin-bottom: 2px;
+  color: var(--vcd-text);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.vcd-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: var(--vcd-muted);
+  font-size: 12px;
+}
+
+.vcd-summary > div strong {
+  color: var(--vcd-text);
+  font-weight: 650;
+  text-align: right;
+}
+
+.vcd-summary-total {
+  margin-top: 3px;
+  padding-top: 15px;
+
+  border-top: 1px dashed var(--vcd-border);
+}
+
+.vcd-summary .vcd-summary-total {
+  color: var(--vcd-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.vcd-summary .vcd-summary-total strong {
+  color: var(--vcd-green);
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* ==========================================
+   51. PAYMENT CONFIRMATION
+========================================== */
+
+.vcd-payment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 15px 0 5px;
+  text-align: center;
+}
+
+.vcd-payment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+  margin-bottom: 19px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 22px;
+
+  color: var(--vcd-green);
+
+  animation: vcdScaleIn 0.4s ease both;
+}
+
+.vcd-payment-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.vcd-payment h2,
+.vcd-payment h3 {
+  color: var(--vcd-text);
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.vcd-payment > p {
+  max-width: 350px;
+  margin-top: 9px;
+
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.vcd-payment-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+
+  width: 100%;
+  margin-top: 22px;
+  padding: 20px;
+
+  background: var(--vcd-surface-secondary);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 14px;
+}
+
+.vcd-payment-amount span,
+.vcd-payment-amount small {
+  color: var(--vcd-muted);
+  font-size: 11px;
+}
+
+.vcd-payment-amount strong {
+  color: var(--vcd-green);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.vcd-payment-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+
+  background: var(--vcd-blue-soft);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-radius: 11px;
+
+  color: var(--vcd-blue);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.vcd-payment-info svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ==========================================
+   52. MODAL ACTIONS
+========================================== */
+
+.vcd-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 18px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--vcd-border);
+}
+
+.vcd-modal-actions .vcd-primary,
+.vcd-modal-actions .vcd-secondary,
+.vcd-modal-actions .vcd-danger-button {
+  min-height: 44px;
+  padding: 11px 20px;
+}
+
+.vcd-modal-actions > .vcd-full {
+  flex: 1;
+}
+
+/* ==========================================
+   53. CONFIRMATION MODAL
+========================================== */
+
+.vcd-confirm-modal {
+  width: 100%;
+  max-width: 430px;
+  max-height: calc(100dvh - 48px);
+  padding: 28px;
+
+  background: var(--vcd-surface);
+  border: 1px solid var(--vcd-border);
+  border-radius: 20px;
+
+  color: var(--vcd-text);
+  box-shadow: var(--vcd-shadow-lg);
+  text-align: center;
+  overflow-y: auto;
+
+  animation: vcdModalEnter 0.3s ease both;
+}
+
+.vcd-confirm-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 20px;
+  color: var(--vcd-green);
+}
+
+.vcd-confirm-icon.danger {
+  background: var(--vcd-danger-soft);
+  border-color: rgba(239, 68, 68, 0.18);
+  color: var(--vcd-danger);
+}
+
+.vcd-confirm-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.vcd-confirm-modal h2,
+.vcd-confirm-modal h3 {
+  color: var(--vcd-text);
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.vcd-confirm-modal > p {
+  margin-top: 11px;
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.vcd-confirm-modal .vcd-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  border-top: none;
+  padding-top: 0;
+  margin-top: 23px;
+}
+
+/* ==========================================
+   54. WARNING BOX
+========================================== */
+
+.vcd-warning-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding: 13px;
+
+  background: var(--vcd-orange-soft);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  border-radius: 11px;
+
+  color: var(--vcd-orange);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.vcd-warning-box svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ==========================================
+   55. SUCCESS AND ERROR NOTICES
+========================================== */
+
+.vcd-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 22px;
+  padding: 14px 16px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+
+  animation: vcdPageEnter 0.25s ease both;
+}
+
+.vcd-notice.success {
+  background: var(--vcd-green-soft);
+  border-color: var(--vcd-green-border);
+  color: var(--vcd-green);
+}
+
+.vcd-notice.error {
+  background: var(--vcd-danger-soft);
+  border-color: rgba(239, 68, 68, 0.18);
+  color: var(--vcd-danger);
+}
+
+.vcd-notice > svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.vcd-notice > span,
+.vcd-notice > p {
+  flex: 1;
+}
+
+.vcd-notice button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+  padding: 4px;
+
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.vcd-notice button:hover {
+  opacity: 0.6;
+}
+
+/* ==========================================
+   56. LOADING STATE
+========================================== */
+
+.vcd-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 13px;
+
+  min-height: 350px;
+  padding: 30px;
+
+  color: var(--vcd-muted);
+  text-align: center;
+}
+
+.vcd-loading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 18px;
+  color: var(--vcd-green);
+}
+
+.vcd-loading h2,
+.vcd-loading h3,
+.vcd-loading strong {
+  color: var(--vcd-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vcd-loading p {
+  color: var(--vcd-muted);
+  font-size: 12px;
+}
+
+.vcd-spin {
+  animation: vcdSpin 0.8s linear infinite;
+}
+
+/* ==========================================
+   57. EMPTY STATE
+========================================== */
+
+.vcd-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  grid-column: 1 / -1;
+  min-height: 240px;
+  padding: 35px 20px;
+
+  text-align: center;
+}
+
+.vcd-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  height: 65px;
+  margin-bottom: 17px;
+
+  background: var(--vcd-green-soft);
+  border: 1px solid var(--vcd-green-border);
+  border-radius: 19px;
+  color: var(--vcd-green);
+}
+
+.vcd-empty-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.vcd-empty h2,
+.vcd-empty h3 {
+  color: var(--vcd-text);
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.vcd-empty p {
+  max-width: 350px;
+  margin-top: 8px;
+
+  color: var(--vcd-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.vcd-empty button {
+  margin-top: 18px;
+}
+
+/* ==========================================
+   58. ACCESS DENIED
+========================================== */
+
+.vcd-access-denied {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 30px;
+
+  background: var(--vcd-bg, #07110c);
+  color: var(--vcd-text, #edf5ef);
+  text-align: center;
+}
+
+.vcd-access-denied > svg {
+  width: 55px;
+  height: 55px;
+  color: var(--vcd-danger, #f87171);
+}
+
+.vcd-access-denied h1,
+.vcd-access-denied h2 {
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.vcd-access-denied p {
+  max-width: 420px;
+  color: var(--vcd-muted, #98aa9d);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   59. FOOTER
+========================================== */
+
+.vcd-footer {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: auto;
+  padding: 45px 0 5px;
+
+  color: var(--vcd-muted);
+  font-size: 10px;
+}
+
+.vcd-footer::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 0;
+  right: 0;
+
+  height: 1px;
+  background: var(--vcd-border);
+}
+
+.vcd-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vcd-footer svg {
+  color: var(--vcd-green);
+}
+
+/* ==========================================
+   60. SCROLLBAR
+========================================== */
+
+.vcd-sidebar,
+.vcd-modal,
+.vcd-table-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color: var(--vcd-border) transparent;
+}
+
+.vcd-sidebar::-webkit-scrollbar,
+.vcd-modal::-webkit-scrollbar,
+.vcd-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.vcd-sidebar::-webkit-scrollbar-thumb,
+.vcd-modal::-webkit-scrollbar-thumb,
+.vcd-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--vcd-border);
+  border-radius: 10px;
+}
+
+/* ==========================================
+   61. ANIMATIONS
+========================================== */
+
+@keyframes vcdFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vcdPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vcdScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vcdDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vcdModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vcdFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes vcdOrbMove {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(35px, 30px) scale(1.15);
+  }
+}
+
+@keyframes vcdParticle {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes vcdRingRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes vcdPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes vcdSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   62. LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1600px) {
+  .vcd-content {
+    padding: 35px;
+  }
+
+  .vcd-motor-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .vcd-hero {
+    min-height: 300px;
+  }
+
+  .vcd-stat-card {
+    padding: 24px;
+  }
+}
+
+/* ==========================================
+   63. SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1350px) {
+  .vcd-content {
+    padding: 24px;
+  }
+
+  .vcd-stats {
+    gap: 13px;
+  }
+
+  .vcd-stat-card {
+    padding: 17px;
+  }
+
+  .vcd-stat-card h3,
+  .vcd-stat-card > strong {
+    font-size: 23px;
+  }
+
+  .vcd-motor-grid {
+    gap: 16px;
+  }
+
+  .vcd-motor-content {
+    padding: 16px;
+  }
+
+  .vcd-profile-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+}
+
+/* ==========================================
+   64. LAPTOP
+========================================== */
+
+@media (max-width: 1200px) {
+  .vcd-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vcd-motor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vcd-hero-art {
+    width: 230px;
+  }
+
+  .vcd-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vcd-profile-card {
+    max-width: 100%;
+  }
+
+  .vcd-history-stat {
+    padding: 15px;
+  }
+
+  .vcd-history-stat strong {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================
+   65. TABLET SIDEBAR
+========================================== */
+
+@media (max-width: 1024px) {
+  .vcd-app,
+  .vcd-app.sidebar-expanded,
+  .vcd-app.sidebar-collapsed {
+    --vcd-sidebar-width: 0px;
+  }
+
+  .vcd-main {
+    margin-left: 0;
+  }
+
+  .vcd-sidebar,
+  .vcd-sidebar.expanded,
+  .vcd-sidebar.collapsed {
+    width: 260px;
+    padding: 24px 16px 16px;
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .vcd-sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .vcd-sidebar.collapsed .vcd-brand {
+    justify-content: flex-start;
+    padding: 0 5px;
+  }
+
+  .vcd-sidebar.collapsed .vcd-brand-text {
+    display: flex;
+  }
+
+  .vcd-sidebar.collapsed .vcd-menu-label,
+  .vcd-sidebar.collapsed .vcd-nav button > span,
+  .vcd-sidebar.collapsed .vcd-nav-chevron,
+  .vcd-sidebar.collapsed .vcd-eco-card {
+    display: block;
+  }
+
+  .vcd-sidebar.collapsed .vcd-sidebar-footer {
+    display: flex;
+  }
+
+  .vcd-sidebar.collapsed .vcd-nav button {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 12px 13px;
+  }
+
+  .vcd-mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--vcd-muted);
+  }
+
+  .vcd-mobile-close:hover {
+    background: var(--vcd-surface-hover);
+    color: var(--vcd-text);
+  }
+
+  .vcd-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+
+    display: block;
+
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+
+    animation: vcdFadeIn 0.2s ease both;
+  }
+
+  .vcd-header {
+    padding: 12px 22px;
+  }
+
+  .vcd-content {
+    padding: 24px;
+  }
+
+  .vcd-profile-layout {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+}
+
+/* ==========================================
+   66. SMALL TABLET
+========================================== */
+
+@media (max-width: 768px) {
+  .vcd-app {
+    --vcd-header-height: 66px;
+  }
+
+  .vcd-header {
+    padding: 10px 16px;
+  }
+
+  .vcd-header-left,
+  .vcd-header-actions {
+    gap: 10px;
+  }
+
+  .vcd-header-title h1,
+  .vcd-header-title h2 {
+    font-size: 15px;
+  }
+
+  .vcd-header-title p,
+  .vcd-header-title small {
+    font-size: 10px;
+  }
+
+  .vcd-profile-trigger-info {
+    display: none;
+  }
+
+  .vcd-profile-trigger {
+    gap: 6px;
+    padding: 3px;
+  }
+
+  .vcd-content {
+    padding: 20px 16px;
+  }
+
+  .vcd-welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .vcd-hero {
+    min-height: 240px;
+    padding: 23px;
+  }
+
+  .vcd-hero-content {
+    max-width: 68%;
+  }
+
+  .vcd-hero-art {
+    width: 160px;
+  }
+
+  .vcd-hero-ring.ring-one {
+    width: 100px;
+    height: 100px;
+  }
+
+  .vcd-hero-ring.ring-two {
+    width: 140px;
+    height: 140px;
+  }
+
+  .vcd-hero-ring.ring-three {
+    width: 180px;
+    height: 180px;
+  }
+
+  .vcd-hero-bike svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .vcd-floating-icon {
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+  }
+
+  .vcd-floating-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .vcd-floating-icon.floating-one {
+    top: 35px;
+    right: 5px;
+  }
+
+  .vcd-floating-icon.floating-two {
+    bottom: 35px;
+    left: 5px;
+  }
+
+  .vcd-panel {
+    padding: 18px;
+  }
+
+  .vcd-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vcd-section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .vcd-form-group input,
+  .vcd-form-group select,
+  .vcd-form-group textarea,
+  .vcd-search input,
+  .vcd-filter select {
+    font-size: 16px;
+  }
+
+  .vcd-active-rental {
+    padding: 20px;
+  }
+
+  .vcd-history-summary {
+    gap: 10px;
+  }
+
+  .vcd-history-stat {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   67. MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .vcd-header {
+    padding: 10px 12px;
+  }
+
+  .vcd-header-left,
+  .vcd-header-actions {
+    gap: 7px;
+  }
+
+  .vcd-header-divider {
+    display: none;
+  }
+
+  .vcd-header-title h1,
+  .vcd-header-title h2 {
+    font-size: 14px;
+  }
+
+  .vcd-header-title p,
+  .vcd-header-title small {
+    display: none;
+  }
+
+  .vcd-icon-button,
+  .vcd-theme-button,
+  .vcd-notification-button {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  .vcd-icon-button svg,
+  .vcd-theme-button svg,
+  .vcd-notification-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .vcd-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  .vcd-profile-trigger > svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .vcd-dropdown-menu {
+    width: 250px;
+  }
+
+  .vcd-content {
+    padding: 19px 13px;
+  }
+
+  .vcd-welcome h1,
+  .vcd-welcome h2 {
+    font-size: 24px;
+  }
+
+  .vcd-welcome p {
+    font-size: 12px;
+  }
+
+  .vcd-date-badge {
+    padding: 8px 11px;
+    font-size: 10px;
+  }
+
+  .vcd-hero {
+    min-height: auto;
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .vcd-hero-content {
+    max-width: 100%;
+  }
+
+  .vcd-hero-content h1,
+  .vcd-hero-content h2 {
+    font-size: 28px;
+  }
+
+  .vcd-hero-content p {
+    font-size: 12px;
+  }
+
+  .vcd-hero-art {
+    display: none;
+  }
+
+  .vcd-hero-features {
+    gap: 10px;
+  }
+
+  .vcd-hero-features > div,
+  .vcd-hero-features > span {
+    font-size: 9px;
+  }
+
+  .vcd-stats {
+    gap: 10px;
+  }
+
+  .vcd-stat-card {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .vcd-stat-top {
+    margin-bottom: 12px;
+  }
+
+  .vcd-stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 11px;
+  }
+
+  .vcd-stat-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .vcd-stat-arrow {
+    width: 23px;
+    height: 23px;
+  }
+
+  .vcd-stat-card h3,
+  .vcd-stat-card > strong {
+    font-size: 20px;
+  }
+
+  .vcd-stat-card p {
+    font-size: 11px;
+  }
+
+  .vcd-stat-card small {
+    font-size: 10px;
+  }
+
+  .vcd-active-rental {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 17px;
+    padding: 19px;
+  }
+
+  .vcd-countdown {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vcd-pending-rental {
+    flex-wrap: wrap;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .vcd-pending-rental > button {
+    width: 100%;
+  }
+
+  .vcd-section-heading h1,
+  .vcd-section-heading h2 {
+    font-size: 23px;
+  }
+
+  .vcd-rental-banner {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .vcd-rental-banner-duration {
+    align-items: flex-start;
+    width: 100%;
+    padding-top: 12px;
+    border-top: 1px solid var(--vcd-green-border);
+  }
+
+  .vcd-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vcd-search {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .vcd-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .vcd-filter-group .vcd-secondary {
+    flex: 1;
+    font-size: 11px;
+    padding: 9px 10px;
+  }
+
+  .vcd-filter {
+    width: 100%;
+  }
+
+  .vcd-filter select {
+    flex: 1;
+    width: 100%;
+  }
+
+  .vcd-motor-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .vcd-motor-image {
+    height: 205px;
+  }
+
+  .vcd-motor-content {
+    padding: 19px;
+  }
+
+  .vcd-motor-footer .vcd-primary,
+  .vcd-motor-footer .vcd-secondary {
+    min-height: 43px;
+  }
+
+  .vcd-panel {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .vcd-panel-heading {
+    margin-bottom: 18px;
+  }
+
+  .vcd-panel-heading h2,
+  .vcd-panel-heading h3 {
+    font-size: 15px;
+  }
+
+  .vcd-history-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vcd-history-stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .vcd-history-stat {
+    padding: 15px;
+  }
+
+  .vcd-history-stat strong {
+    font-size: 19px;
+  }
+
+  .vcd-table th,
+  .vcd-table td {
+    padding: 12px;
+  }
+
+  .vcd-modal-overlay {
+    padding: 13px;
+  }
+
+  .vcd-modal,
+  .vcd-confirm-modal {
+    max-height: calc(100vh - 26px);
+    max-height: calc(100dvh - 26px);
+    padding: 20px;
+    border-radius: 17px;
+  }
+
+  .vcd-modal-heading h2,
+  .vcd-modal-heading h3 {
+    font-size: 19px;
+  }
+
+  .vcd-modal-motor {
+    padding: 12px;
+  }
+
+  .vcd-modal-motor-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .vcd-duration-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vcd-duration-options button {
+    min-height: 67px;
+  }
+
+  .vcd-summary {
+    padding: 15px;
+  }
+
+  .vcd-summary .vcd-summary-total strong {
+    font-size: 21px;
+  }
+
+  .vcd-modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .vcd-modal-actions > button {
+    flex: 1;
+  }
+
+  .vcd-modal-actions .vcd-primary,
+  .vcd-modal-actions .vcd-secondary,
+  .vcd-modal-actions .vcd-danger-button {
+    padding: 10px;
+  }
+
+  .vcd-form-actions .vcd-primary {
+    width: 100%;
+  }
+
+  .vcd-danger-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vcd-danger-panel .vcd-danger-button {
+    width: 100%;
+  }
+
+  .vcd-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ==========================================
+   68. EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .vcd-content {
+    padding: 16px 10px;
+  }
+
+  .vcd-header {
+    padding: 9px;
+  }
+
+  .vcd-header-title h1,
+  .vcd-header-title h2 {
+    font-size: 12px;
+  }
+
+  .vcd-header-actions {
+    gap: 4px;
+  }
+
+  .vcd-profile-trigger > svg {
+    display: none;
+  }
+
+  .vcd-stat-card {
+    padding: 12px;
+  }
+
+  .vcd-stat-card h3,
+  .vcd-stat-card > strong {
+    font-size: 18px;
+  }
+
+  .vcd-stat-arrow {
+    display: none;
+  }
+
+  .vcd-hero-content h1,
+  .vcd-hero-content h2 {
+    font-size: 25px;
+  }
+
+  .vcd-dropdown-menu {
+    width: 230px;
+  }
+
+  .vcd-checkout-steps {
+    gap: 7px;
+  }
+
+  .vcd-step-line {
+    width: 20px;
+  }
+
+  .vcd-checkout-step {
+    font-size: 10px;
+  }
+
+  .vcd-motor-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vcd-motor-footer > button {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   69. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vcd-app *,
+  .vcd-app *::before,
+  .vcd-app *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================
+   QRIS PAYMENT
+============================================= */
+
+.vcd-qris-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 24px auto;
+  padding: 24px;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 24px;
+  background: rgba(34, 197, 94, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: vcdQrisEnter 0.4s ease;
+}
+
+.vcd-qris-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.vcd-qris-heading > div:nth-child(2) {
+  flex: 1;
+}
+
+.vcd-qris-heading h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.vcd-qris-heading p {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.vcd-qris-amount {
+  padding: 22px 16px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.vcd-qris-amount small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.vcd-qris-amount h2 {
+  color: #22c55e;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.vcd-qris-amount p {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.vcd-qris-image-wrapper {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.vcd-qris-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.vcd-qris-instructions {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(128, 128, 128, 0.06);
+}
+
+.vcd-qris-instructions h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.vcd-qris-instructions ol {
+  padding-left: 20px;
+  list-style: decimal;
+}
+
+.vcd-qris-instructions li {
+  padding: 4px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.vcd-qris-card .vcd-full {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@keyframes vcdQrisEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .vcd-qris-card {
+    padding: 16px;
+    border-radius: 18px;
+    gap: 16px;
+  }
+
+  .vcd-qris-amount h2 {
+    font-size: 28px;
+  }
+
+  .vcd-qris-image-wrapper {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vcd-qris-card {
+    animation: none;
+  }
+}

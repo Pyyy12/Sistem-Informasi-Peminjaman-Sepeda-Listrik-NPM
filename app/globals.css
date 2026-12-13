@@ -1,0 +1,2948 @@
+/* ==========================================
+   VOLTRIDE - AUTHENTICATION STYLES
+   Login, Register, Forgot Password, AuthGuard
+========================================== */
+
+/* ==========================================
+   1. AUTH VARIABLES
+========================================== */
+
+.va-page,
+.va-loading-screen,
+.va-guard-error {
+  --va-bg: #060e09;
+  --va-surface: #0e1912;
+  --va-surface-hover: #15231a;
+
+  --va-green: #22c55e;
+  --va-green-light: #86efac;
+  --va-green-dark: #16a34a;
+  --va-green-soft: rgba(34, 197, 94, 0.1);
+  --va-green-border: rgba(34, 197, 94, 0.25);
+
+  --va-text: #f1f5f9;
+  --va-muted: #94a39a;
+  --va-border: #26372c;
+
+  --va-danger: #f87171;
+  --va-danger-soft: rgba(239, 68, 68, 0.09);
+
+  --va-radius: 14px;
+  --va-transition: 250ms ease;
+
+  color: var(--va-text);
+  color-scheme: dark;
+}
+
+/* ==========================================
+   2. MAIN AUTH PAGE
+========================================== */
+
+.va-page {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 32px;
+
+  background: var(--va-bg);
+
+  overflow: hidden;
+}
+
+/* ==========================================
+   3. ANIMATED BACKGROUND
+========================================== */
+
+.va-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.va-background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(34, 197, 94, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34, 197, 94, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 85%
+  );
+}
+
+.va-orb {
+  position: absolute;
+
+  border-radius: 50%;
+  filter: blur(100px);
+
+  pointer-events: none;
+
+  animation: vaOrbMove 15s ease-in-out infinite;
+}
+
+.va-orb-one {
+  width: 500px;
+  height: 500px;
+
+  top: -200px;
+  left: -150px;
+
+  background: rgba(34, 197, 94, 0.15);
+}
+
+.va-orb-two {
+  width: 450px;
+  height: 450px;
+
+  right: -180px;
+  bottom: -160px;
+
+  background: rgba(16, 185, 129, 0.12);
+
+  animation-delay: -5s;
+}
+
+.va-orb-three {
+  width: 300px;
+  height: 300px;
+
+  top: 35%;
+  left: 45%;
+
+  background: rgba(21, 128, 61, 0.08);
+
+  animation-delay: -10s;
+}
+
+.va-particle {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  background: var(--va-green);
+  border-radius: 50%;
+
+  opacity: 0.3;
+
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+
+  animation: vaParticleFloat 8s ease-in-out infinite;
+}
+
+/* ==========================================
+   4. MAIN CONTAINER
+========================================== */
+
+.va-container {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  width: 100%;
+  max-width: 1180px;
+  min-height: 720px;
+
+  background: rgba(14, 25, 18, 0.9);
+
+  border: 1px solid var(--va-border);
+  border-radius: 28px;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.4),
+    0 0 70px rgba(34, 197, 94, 0.025);
+
+  backdrop-filter: blur(24px);
+
+  overflow: hidden;
+
+  animation: vaContainerEnter 0.6s ease both;
+}
+
+/* ==========================================
+   5. LEFT BRAND PANEL
+========================================== */
+
+.va-brand-panel {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 40px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(34, 197, 94, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #10271a,
+      #0a1810 55%,
+      #07110b
+    );
+
+  border-right: 1px solid var(--va-border);
+
+  overflow: hidden;
+}
+
+.va-brand-decoration {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      rgba(134, 239, 172, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(134, 239, 172, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  pointer-events: none;
+}
+
+.va-brand-decoration::after {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  top: -280px;
+  right: -220px;
+
+  border: 1px solid rgba(34, 197, 94, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(34, 197, 94, 0.025),
+    0 0 0 70px rgba(34, 197, 94, 0.015);
+}
+
+/* ==========================================
+   6. BRAND LOGO
+========================================== */
+
+.va-brand,
+.va-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.va-logo {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    145deg,
+    #4ade80,
+    #16a34a
+  );
+
+  color: #052e16;
+
+  border: 1px solid rgba(134, 239, 172, 0.3);
+  border-radius: 16px;
+
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.22);
+
+  transition: transform var(--va-transition);
+}
+
+.va-logo:hover {
+  transform: rotate(-7deg) scale(1.05);
+}
+
+.va-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.va-brand-text strong,
+.va-brand-text h1,
+.va-brand-text h2 {
+  font-size: 29px;
+  font-weight: 800;
+
+  line-height: 1.15;
+  letter-spacing: -1.6px;
+
+  color: var(--va-text);
+}
+
+.va-brand-text strong span,
+.va-brand-text h1 span,
+.va-brand-text h2 span {
+  color: var(--va-green);
+}
+
+.va-brand-text small,
+.va-brand-text p {
+  margin-top: 4px;
+
+  color: var(--va-muted);
+
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.4px;
+}
+
+/* ==========================================
+   7. BRAND CONTENT
+========================================== */
+
+.va-brand-content {
+  position: relative;
+
+  margin-top: 45px;
+}
+
+.va-brand-badge,
+.va-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  width: fit-content;
+
+  padding: 7px 12px;
+
+  background: var(--va-green-soft);
+  border: 1px solid var(--va-green-border);
+  border-radius: 30px;
+
+  color: var(--va-green-light);
+
+  font-size: 10px;
+  font-weight: 650;
+
+  letter-spacing: 0.6px;
+}
+
+.va-live-dot {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--va-green);
+  border-radius: 50%;
+
+  animation: vaPulse 2s ease-in-out infinite;
+}
+
+.va-brand-content h1 {
+  margin-top: 20px;
+
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.va-brand-content h1 span {
+  color: var(--va-green-light);
+}
+
+.va-brand-content > p {
+  max-width: 420px;
+
+  margin-top: 16px;
+
+  color: var(--va-muted);
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ==========================================
+   8. ELECTRIC BIKE ILLUSTRATION
+========================================== */
+
+.va-illustration {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 240px;
+
+  margin: 20px 0;
+}
+
+.va-ring {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  border: 1px solid rgba(34, 197, 94, 0.17);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+}
+
+.va-ring-one {
+  width: 145px;
+  height: 145px;
+
+  background: rgba(34, 197, 94, 0.035);
+}
+
+.va-ring-two {
+  width: 195px;
+  height: 195px;
+
+  border-style: dashed;
+
+  animation: vaRingRotate 35s linear infinite;
+}
+
+.va-ring-three {
+  width: 235px;
+  height: 235px;
+
+  border-color: rgba(34, 197, 94, 0.09);
+}
+
+.va-bike-glow {
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  background: rgba(34, 197, 94, 0.18);
+  border-radius: 50%;
+
+  filter: blur(45px);
+}
+
+.va-bike-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--va-green-light);
+
+  filter: drop-shadow(
+    0 0 20px rgba(34, 197, 94, 0.3)
+  );
+
+  animation: vaFloat 4s ease-in-out infinite;
+}
+
+.va-bike-icon svg {
+  width: 120px;
+  height: 120px;
+}
+
+.va-floating-icon {
+  position: absolute;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  background: rgba(20, 50, 30, 0.9);
+
+  border: 1px solid var(--va-green-border);
+  border-radius: 14px;
+
+  color: var(--va-green-light);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  backdrop-filter: blur(12px);
+
+  animation: vaFloat 4s ease-in-out infinite;
+}
+
+.va-floating-zap {
+  top: 22px;
+  right: 18%;
+}
+
+.va-floating-leaf {
+  bottom: 25px;
+  left: 17%;
+
+  animation-delay: -2s;
+}
+
+.va-orbit-dot {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  background: var(--va-green);
+  border-radius: 50%;
+
+  box-shadow: 0 0 14px var(--va-green);
+}
+
+.va-orbit-dot-one {
+  top: 15%;
+  left: 35%;
+
+  animation: vaPulse 2s infinite;
+}
+
+.va-orbit-dot-two {
+  bottom: 17%;
+  right: 32%;
+
+  animation: vaPulse 2s infinite;
+  animation-delay: 1s;
+}
+
+/* ==========================================
+   9. BRAND FEATURES
+========================================== */
+
+.va-brand-features {
+  display: grid;
+  gap: 16px;
+
+  margin-top: auto;
+}
+
+.va-feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  transition: transform var(--va-transition);
+}
+
+.va-feature:hover {
+  transform: translateX(5px);
+}
+
+.va-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  background: var(--va-green-soft);
+  border: 1px solid var(--va-green-border);
+  border-radius: 12px;
+
+  color: var(--va-green-light);
+}
+
+.va-feature-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.va-feature strong,
+.va-feature h3,
+.va-feature h4 {
+  display: block;
+
+  color: var(--va-text);
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.va-feature p,
+.va-feature small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--va-muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   10. BRAND FOOTER
+========================================== */
+
+.va-brand-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 30px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(134, 239, 172, 0.09);
+
+  color: var(--va-muted);
+
+  font-size: 10px;
+}
+
+.va-brand-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.va-brand-footer svg {
+  color: var(--va-green);
+}
+
+/* ==========================================
+   11. RIGHT AUTH PANEL
+========================================== */
+
+.va-auth-panel {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding: 42px 48px;
+
+  background: rgba(12, 22, 15, 0.75);
+}
+
+.va-auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+
+  margin: auto 0;
+}
+
+.va-mobile-brand {
+  display: none;
+}
+
+.va-auth-content {
+  width: 100%;
+}
+
+.va-page-enter {
+  animation: vaPageEnter 0.35s ease both;
+}
+
+/* ==========================================
+   12. AUTH HEADING
+========================================== */
+
+.va-auth-heading {
+  margin-bottom: 25px;
+}
+
+.va-auth-heading h1,
+.va-auth-heading h2 {
+  margin-top: 15px;
+
+  color: var(--va-text);
+
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.va-auth-heading p {
+  margin-top: 10px;
+
+  color: var(--va-muted);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.va-auth-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==========================================
+   13. LOGIN AND REGISTER TABS
+========================================== */
+
+.va-tabs {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 4px;
+
+  margin-bottom: 25px;
+  padding: 5px;
+
+  background: #08110b;
+
+  border: 1px solid var(--va-border);
+  border-radius: 13px;
+}
+
+.va-tab-indicator {
+  position: absolute;
+
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+
+  width: calc(50% - 7px);
+
+  background: var(--va-green-soft);
+  border: 1px solid var(--va-green-border);
+  border-radius: 9px;
+
+  transition: transform 0.3s cubic-bezier(
+    0.22,
+    1,
+    0.36,
+    1
+  );
+
+  pointer-events: none;
+}
+
+.va-tab-indicator.register {
+  transform: translateX(calc(100% + 4px));
+}
+
+.va-tabs button {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 42px;
+
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+
+  color: var(--va-muted);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: color var(--va-transition);
+}
+
+.va-tabs button:hover {
+  color: var(--va-text);
+}
+
+.va-tabs button.active {
+  color: var(--va-green-light);
+}
+
+.va-tabs button:disabled {
+  opacity: 0.6;
+}
+
+/* ==========================================
+   14. AUTH FORM
+========================================== */
+
+.va-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.va-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.va-form-group label {
+  color: var(--va-text);
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.va-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.va-field-hint {
+  color: var(--va-muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   15. INPUT FIELDS
+========================================== */
+
+.va-input {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 50px;
+
+  padding: 0 14px;
+
+  background: #0a140d;
+
+  border: 1px solid var(--va-border);
+  border-radius: 12px;
+
+  color: var(--va-muted);
+
+  transition:
+    background var(--va-transition),
+    border-color var(--va-transition),
+    box-shadow var(--va-transition);
+}
+
+.va-input:hover {
+  border-color: #3c5142;
+}
+
+.va-input:focus-within {
+  background: #0d1b12;
+
+  border-color: var(--va-green);
+
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+
+  color: var(--va-green-light);
+}
+
+.va-input > svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  transition: color var(--va-transition);
+}
+
+.va-input input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 12px 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--va-text);
+
+  font-size: 13px;
+
+  caret-color: var(--va-green);
+}
+
+.va-input input:focus-visible {
+  outline: none;
+}
+
+.va-input input::placeholder {
+  color: #65766a;
+}
+
+.va-input input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.va-input:has(input:disabled) {
+  opacity: 0.7;
+}
+
+.va-input input:-webkit-autofill,
+.va-input input:-webkit-autofill:hover,
+.va-input input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--va-text);
+
+  -webkit-box-shadow:
+    0 0 0 1000px #0a140d inset;
+
+  caret-color: var(--va-green);
+}
+
+/* ==========================================
+   16. PASSWORD VISIBILITY
+========================================== */
+
+.va-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+
+  color: var(--va-muted);
+
+  transition:
+    color var(--va-transition),
+    background var(--va-transition);
+}
+
+.va-password-toggle:hover {
+  color: var(--va-green-light);
+  background: var(--va-green-soft);
+}
+
+.va-password-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   17. TEXT BUTTONS
+========================================== */
+
+.va-text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--va-green-light);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: color var(--va-transition);
+}
+
+.va-text-button:hover {
+  color: #bbf7d0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.va-text-button:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   18. PRIMARY SUBMIT BUTTON
+========================================== */
+
+.va-submit-button {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 51px;
+
+  margin-top: 5px;
+  padding: 13px 18px;
+
+  background: linear-gradient(
+    135deg,
+    #4ade80,
+    #22c55e,
+    #16a34a
+  );
+
+  background-size: 200% 100%;
+
+  border: 1px solid rgba(134, 239, 172, 0.25);
+  border-radius: 12px;
+
+  color: #052e16;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+
+  overflow: hidden;
+
+  transition:
+    transform var(--va-transition),
+    background-position var(--va-transition),
+    box-shadow var(--va-transition);
+}
+
+.va-submit-button::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  top: 0;
+  bottom: 0;
+  left: -100%;
+
+  width: 60%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+
+  transition: left 0.6s ease;
+}
+
+.va-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background-position: 100% 0;
+
+  box-shadow: 0 12px 35px rgba(34, 197, 94, 0.25);
+}
+
+.va-submit-button:hover:not(:disabled)::before {
+  left: 150%;
+}
+
+.va-submit-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.va-submit-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+.va-submit-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==========================================
+   19. SECONDARY BUTTON
+========================================== */
+
+.va-secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 16px;
+
+  background: var(--va-surface);
+
+  border: 1px solid var(--va-border);
+  border-radius: 12px;
+
+  color: var(--va-text);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  transition:
+    background var(--va-transition),
+    border-color var(--va-transition),
+    transform var(--va-transition);
+}
+
+.va-secondary-button:hover:not(:disabled) {
+  background: var(--va-surface-hover);
+  border-color: var(--va-green-border);
+
+  transform: translateY(-1px);
+}
+
+.va-secondary-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.va-secondary-button:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   20. ALERT MESSAGES
+========================================== */
+
+.va-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-bottom: 18px;
+  padding: 13px 14px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+
+  animation: vaPageEnter 0.25s ease both;
+}
+
+.va-alert > svg {
+  width: 18px;
+  height: 18px;
+
+  margin-top: 1px;
+
+  flex-shrink: 0;
+}
+
+.va-alert-error {
+  background: var(--va-danger-soft);
+  border-color: rgba(239, 68, 68, 0.25);
+
+  color: #fca5a5;
+}
+
+.va-alert-success {
+  background: var(--va-green-soft);
+  border-color: var(--va-green-border);
+
+  color: var(--va-green-light);
+}
+
+/* ==========================================
+   21. SWITCH AUTH MODE
+========================================== */
+
+.va-switch-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  margin-top: 22px;
+
+  color: var(--va-muted);
+
+  font-size: 12px;
+  text-align: center;
+}
+
+.va-switch-mode button {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--va-green-light);
+
+  font-size: inherit;
+  font-weight: 650;
+}
+
+.va-switch-mode button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.va-switch-mode button:disabled {
+  opacity: 0.5;
+}
+
+/* ==========================================
+   22. FORGOT PASSWORD BACK BUTTON
+========================================== */
+
+.va-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: fit-content;
+
+  margin-bottom: 24px;
+  padding: 9px 12px;
+
+  background: var(--va-surface);
+
+  border: 1px solid var(--va-border);
+  border-radius: 9px;
+
+  color: var(--va-muted);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition:
+    color var(--va-transition),
+    border-color var(--va-transition),
+    transform var(--va-transition);
+}
+
+.va-back-button:hover {
+  color: var(--va-green-light);
+  border-color: var(--va-green-border);
+
+  transform: translateX(-3px);
+}
+
+/* ==========================================
+   23. SECURITY INFORMATION
+========================================== */
+
+.va-security-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-top: 24px;
+  padding: 13px;
+
+  background: rgba(34, 197, 94, 0.035);
+
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  border-radius: 11px;
+
+  color: var(--va-muted);
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.va-security-info > svg {
+  width: 18px;
+  height: 18px;
+
+  margin-top: 1px;
+
+  color: var(--va-green);
+}
+
+.va-security-info strong {
+  color: var(--va-text);
+  font-weight: 600;
+}
+
+/* ==========================================
+   24. AUTH FOOTER
+========================================== */
+
+.va-auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  width: 100%;
+
+  margin-top: 28px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--va-border);
+
+  color: var(--va-muted);
+
+  font-size: 10px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.va-auth-footer a,
+.va-auth-footer button {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  color: var(--va-muted);
+
+  font-size: inherit;
+
+  transition: color var(--va-transition);
+}
+
+.va-auth-footer a:hover,
+.va-auth-footer button:hover {
+  color: var(--va-green-light);
+}
+
+/* ==========================================
+   25. LOADING SPINNER
+========================================== */
+
+.va-spinner {
+  animation: vaSpin 0.8s linear infinite;
+}
+
+/* ==========================================
+   26. AUTH GUARD LOADING SCREEN
+========================================== */
+
+.va-loading-screen {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 25px;
+
+  background: var(--va-bg);
+
+  overflow: hidden;
+}
+
+.va-loading-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 320px;
+
+  text-align: center;
+
+  animation: vaContainerEnter 0.5s ease both;
+}
+
+.va-loading-logo {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 78px;
+  height: 78px;
+
+  margin-bottom: 23px;
+
+  background: linear-gradient(
+    145deg,
+    #4ade80,
+    #16a34a
+  );
+
+  border-radius: 24px;
+
+  color: #052e16;
+
+  box-shadow: 0 0 50px rgba(34, 197, 94, 0.2);
+
+  animation: vaLoadingLogo 2s ease-in-out infinite;
+}
+
+.va-loading-logo svg {
+  width: 38px;
+  height: 38px;
+}
+
+.va-loading-brand {
+  color: var(--va-text);
+
+  font-size: 35px;
+  font-weight: 800;
+
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+.va-loading-brand span {
+  color: var(--va-green);
+}
+
+.va-loading-content > p {
+  margin-top: 12px;
+
+  color: var(--va-muted);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   27. LOADING PROGRESS BAR
+========================================== */
+
+.va-loading-progress {
+  position: relative;
+
+  width: 190px;
+  height: 4px;
+
+  margin-top: 28px;
+
+  background: rgba(34, 197, 94, 0.1);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+}
+
+.va-loading-progress span {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 45%;
+
+  background: linear-gradient(
+    90deg,
+    #16a34a,
+    #4ade80,
+    #86efac
+  );
+
+  border-radius: 20px;
+
+  animation: vaLoadingProgress 1.5s ease-in-out infinite;
+}
+
+.va-loading-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 18px;
+
+  color: var(--va-muted);
+
+  font-size: 11px;
+}
+
+.va-loading-status svg {
+  color: var(--va-green);
+}
+
+.va-loading-footer {
+  position: absolute;
+
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+
+  color: var(--va-muted);
+
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ==========================================
+   28. AUTH GUARD ERROR SCREEN
+========================================== */
+
+.va-guard-error {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 24px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(34, 197, 94, 0.06),
+      transparent 65%
+    ),
+    var(--va-bg);
+}
+
+.va-error-card {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 450px;
+
+  padding: 35px;
+
+  background: var(--va-surface);
+
+  border: 1px solid var(--va-border);
+  border-radius: 24px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  text-align: center;
+
+  animation: vaContainerEnter 0.4s ease both;
+}
+
+.va-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 20px;
+
+  background: var(--va-danger-soft);
+
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 22px;
+
+  color: var(--va-danger);
+}
+
+.va-error-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.va-error-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  background: var(--va-danger-soft);
+
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 20px;
+
+  color: #fca5a5;
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.va-error-card h1,
+.va-error-card h2 {
+  margin-top: 15px;
+
+  color: var(--va-text);
+
+  font-size: 25px;
+  font-weight: 750;
+
+  line-height: 1.3;
+  letter-spacing: -0.7px;
+}
+
+.va-error-card > p {
+  margin-top: 12px;
+
+  color: var(--va-muted);
+
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.va-error-message {
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 14px;
+
+  background: var(--va-danger-soft);
+
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  border-radius: 11px;
+
+  color: #fca5a5;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.va-error-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  width: 100%;
+
+  margin-top: 23px;
+}
+
+/* ==========================================
+   29. AUTH ANIMATIONS
+========================================== */
+
+@keyframes vaContainerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes vaPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vaFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes vaOrbMove {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(40px, 30px) scale(1.12);
+  }
+}
+
+@keyframes vaParticleFloat {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: translateY(-30px);
+  }
+}
+
+@keyframes vaRingRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes vaPulse {
+  0%,
+  100% {
+    opacity: 1;
+
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.35);
+  }
+
+  50% {
+    opacity: 0.7;
+
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes vaSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vaLoadingLogo {
+  0%,
+  100% {
+    transform: scale(1);
+
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.15);
+  }
+
+  50% {
+    transform: scale(1.06);
+
+    box-shadow: 0 0 60px rgba(34, 197, 94, 0.3);
+  }
+}
+
+@keyframes vaLoadingProgress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(330%);
+  }
+}
+
+/* ==========================================
+   30. LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1440px) {
+  .va-container {
+    max-width: 1240px;
+    min-height: 760px;
+  }
+
+  .va-brand-panel {
+    padding: 48px;
+  }
+
+  .va-auth-panel {
+    padding: 48px 60px;
+  }
+
+  .va-illustration {
+    height: 270px;
+  }
+}
+
+/* ==========================================
+   31. SMALL DESKTOP
+========================================== */
+
+@media (max-width: 1100px) {
+  .va-page {
+    padding: 24px;
+  }
+
+  .va-brand-panel {
+    padding: 30px;
+  }
+
+  .va-auth-panel {
+    padding: 32px;
+  }
+
+  .va-brand-content h1 {
+    font-size: 38px;
+  }
+
+  .va-brand-content {
+    margin-top: 35px;
+  }
+}
+
+/* ==========================================
+   32. TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .va-container {
+    max-width: 520px;
+    min-height: auto;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    border-radius: 24px;
+  }
+
+  .va-brand-panel {
+    display: none;
+  }
+
+  .va-auth-panel {
+    padding: 35px;
+  }
+
+  .va-mobile-brand {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+
+    margin-bottom: 32px;
+  }
+
+  .va-auth-wrapper {
+    max-width: 100%;
+  }
+
+  .va-auth-heading h1,
+  .va-auth-heading h2 {
+    font-size: 30px;
+  }
+
+  .va-orb-one {
+    width: 350px;
+    height: 350px;
+  }
+
+  .va-orb-two {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ==========================================
+   33. MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .va-page {
+    align-items: center;
+
+    padding: 20px 15px;
+  }
+
+  .va-container {
+    border-radius: 20px;
+  }
+
+  .va-auth-panel {
+    padding: 26px 23px;
+  }
+
+  .va-mobile-brand {
+    margin-bottom: 28px;
+  }
+
+  .va-logo {
+    width: 46px;
+    height: 46px;
+
+    border-radius: 14px;
+  }
+
+  .va-brand-text strong,
+  .va-brand-text h1,
+  .va-brand-text h2 {
+    font-size: 26px;
+  }
+
+  .va-auth-heading {
+    margin-bottom: 22px;
+  }
+
+  .va-auth-heading h1,
+  .va-auth-heading h2 {
+    font-size: 27px;
+  }
+
+  .va-auth-heading p {
+    font-size: 12px;
+  }
+
+  .va-form {
+    gap: 15px;
+  }
+
+  .va-input {
+    min-height: 49px;
+  }
+
+  .va-input input {
+    font-size: 16px;
+  }
+
+  .va-submit-button {
+    min-height: 50px;
+  }
+
+  .va-security-info {
+    margin-top: 20px;
+  }
+
+  .va-auth-footer {
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+
+  .va-error-card {
+    padding: 25px;
+  }
+
+  .va-error-card h1,
+  .va-error-card h2 {
+    font-size: 22px;
+  }
+
+  .va-loading-logo {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 20px;
+  }
+
+  .va-loading-brand {
+    font-size: 30px;
+  }
+}
+
+/* ==========================================
+   34. SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .va-page {
+    padding: 12px;
+  }
+
+  .va-auth-panel {
+    padding: 22px 17px;
+  }
+
+  .va-auth-heading h1,
+  .va-auth-heading h2 {
+    font-size: 24px;
+  }
+
+  .va-mobile-brand {
+    margin-bottom: 23px;
+  }
+
+  .va-label-row {
+    gap: 5px;
+  }
+
+  .va-label-row .va-text-button {
+    font-size: 10px;
+  }
+
+  .va-input {
+    gap: 9px;
+    padding: 0 11px;
+  }
+
+  .va-tabs button {
+    font-size: 12px;
+  }
+
+  .va-switch-mode {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   35. SHORT VIEWPORT
+========================================== */
+
+@media (max-height: 780px) and (min-width: 901px) {
+  .va-page {
+    padding: 24px;
+  }
+
+  .va-container {
+    min-height: 650px;
+  }
+
+  .va-brand-content {
+    margin-top: 28px;
+  }
+
+  .va-illustration {
+    height: 220px;
+
+    margin: 15px 0;
+  }
+
+  .va-brand-features {
+    gap: 12px;
+  }
+
+  .va-brand-footer {
+    margin-top: 22px;
+  }
+}
+
+/* ==========================================
+   36. ACCESSIBILITY
+========================================== */
+
+.va-page button:focus-visible,
+.va-loading-screen button:focus-visible,
+.va-guard-error button:focus-visible {
+  outline: 2px solid var(--va-green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .va-page *,
+  .va-page *::before,
+  .va-page *::after,
+  .va-loading-screen *,
+  .va-guard-error * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+    scroll-behavior: auto !important;
+  }
+}
+/* ==========================================
+   VOLTRIDE — GLOBAL LAYOUT FIX
+========================================== */
+
+html {
+  width: 100%;
+  min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  background: #060e09;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.va-page,
+.va-container,
+.va-auth-panel,
+.va-brand-panel,
+.va-auth-wrapper,
+.va-auth-content,
+.va-form,
+.va-form-group,
+.va-input {
+  min-width: 0;
+}
+
+.va-page {
+  max-width: 100%;
+}
+
+.va-input {
+  width: 100%;
+}
+
+.va-input input {
+  width: 100%;
+  min-width: 0;
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.3);
+  color: inherit;
+}
+
+/* ==========================================
+   VOLTRIDE — PREMIUM CUSTOM SCROLLBAR
+========================================== */
+
+/* ==========================================
+   01. SCROLLBAR VARIABLES
+========================================== */
+
+:root {
+  --vr-scrollbar-size: 5px;
+  --vr-scrollbar-thumb: rgba(74, 222, 128, 0.25);
+  --vr-scrollbar-hover: rgba(74, 222, 128, 0.55);
+  --vr-scrollbar-active: rgba(74, 222, 128, 0.8);
+  --vr-scrollbar-track: transparent;
+}
+
+/* ==========================================
+   02. GLOBAL SCROLLBAR
+========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--vr-scrollbar-thumb)
+    transparent;
+}
+
+/* Chrome, Edge, Safari */
+
+::-webkit-scrollbar {
+  width: var(--vr-scrollbar-size);
+  height: var(--vr-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vr-scrollbar-thumb);
+  border-radius: 100px;
+  border: none;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vr-scrollbar-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--vr-scrollbar-active);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================================
+   03. DARK MODE SCROLLBAR
+========================================== */
+
+.vad-app.dark,
+.vcd-app.dark {
+  --vr-scrollbar-thumb: rgba(74, 222, 128, 0.22);
+  --vr-scrollbar-hover: rgba(74, 222, 128, 0.5);
+  --vr-scrollbar-active: rgba(74, 222, 128, 0.75);
+}
+
+/* ==========================================
+   04. LIGHT MODE SCROLLBAR
+========================================== */
+
+.vad-app.light,
+.vcd-app.light {
+  --vr-scrollbar-thumb: rgba(22, 163, 74, 0.23);
+  --vr-scrollbar-hover: rgba(22, 163, 74, 0.45);
+  --vr-scrollbar-active: rgba(22, 163, 74, 0.65);
+}
+
+/* ==========================================
+   05. DESKTOP SIDEBAR SCROLLBAR
+========================================== */
+
+@media (min-width: 1024px) {
+  .vad-sidebar,
+  .vcd-sidebar {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  .vad-sidebar::-webkit-scrollbar,
+  .vcd-sidebar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .vad-sidebar::-webkit-scrollbar-track,
+  .vcd-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .vad-sidebar::-webkit-scrollbar-thumb,
+  .vcd-sidebar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 100px;
+  }
+
+  .vad-sidebar:hover,
+  .vcd-sidebar:hover,
+  .vad-sidebar:focus-within,
+  .vcd-sidebar:focus-within {
+    scrollbar-color:
+      var(--vr-scrollbar-thumb)
+      transparent;
+  }
+
+  .vad-sidebar:hover::-webkit-scrollbar-thumb,
+  .vcd-sidebar:hover::-webkit-scrollbar-thumb,
+  .vad-sidebar:focus-within::-webkit-scrollbar-thumb,
+  .vcd-sidebar:focus-within::-webkit-scrollbar-thumb {
+    background: var(--vr-scrollbar-thumb);
+  }
+
+  .vad-sidebar::-webkit-scrollbar-thumb:hover,
+  .vcd-sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--vr-scrollbar-hover);
+  }
+}
+
+/* ==========================================
+   06. MAIN DASHBOARD SCROLLBAR
+========================================== */
+
+.vad-main,
+.vcd-main,
+.vad-content,
+.vcd-content {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--vr-scrollbar-thumb)
+    transparent;
+}
+
+.vad-main::-webkit-scrollbar,
+.vcd-main::-webkit-scrollbar,
+.vad-content::-webkit-scrollbar,
+.vcd-content::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+/* ==========================================
+   07. TABLE SCROLLBAR
+========================================== */
+
+.vad-table-wrapper,
+.vcd-table-wrapper {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--vr-scrollbar-thumb)
+    transparent;
+}
+
+.vad-table-wrapper::-webkit-scrollbar,
+.vcd-table-wrapper::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+/* ==========================================
+   08. MODAL SCROLLBAR
+========================================== */
+
+.vad-modal,
+.vcd-modal {
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--vr-scrollbar-thumb)
+    transparent;
+}
+
+.vad-modal::-webkit-scrollbar,
+.vcd-modal::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+/* ==========================================
+   09. CHROMIUM SCROLLBAR OPTIMIZATION
+========================================== */
+
+@supports selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .vad-sidebar,
+  .vcd-sidebar,
+  .vad-main,
+  .vcd-main,
+  .vad-content,
+  .vcd-content,
+  .vad-table-wrapper,
+  .vcd-table-wrapper,
+  .vad-modal,
+  .vcd-modal {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .vad-sidebar:hover,
+  .vcd-sidebar:hover,
+  .vad-sidebar:focus-within,
+  .vcd-sidebar:focus-within {
+    scrollbar-color: auto;
+  }
+}
+
+/* ==========================================
+   10. MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 1023px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+
+  .vad-sidebar,
+  .vcd-sidebar {
+    scrollbar-width: thin;
+  }
+
+  .vad-sidebar::-webkit-scrollbar,
+  .vcd-sidebar::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* ==========================================
+   VOLTRIDE — PREMIUM PROFILE DROPDOWN
+========================================== */
+
+/* ==========================================
+   01. DARK MODE VARIABLES
+========================================== */
+
+.vad-app.dark,
+.vcd-app.dark {
+  --vr-dropdown-bg: #101d15;
+  --vr-dropdown-border: rgba(134, 239, 172, 0.12);
+  --vr-dropdown-text: #eaf5ed;
+  --vr-dropdown-muted: #91a79a;
+  --vr-dropdown-hover: rgba(74, 222, 128, 0.07);
+  --vr-dropdown-icon-bg: rgba(74, 222, 128, 0.06);
+  --vr-dropdown-divider: rgba(255, 255, 255, 0.07);
+  --vr-dropdown-shadow: rgba(0, 0, 0, 0.3);
+  --vr-dropdown-green: #86efac;
+  --vr-dropdown-danger: #f87171;
+}
+
+/* ==========================================
+   02. LIGHT MODE VARIABLES
+========================================== */
+
+.vad-app.light,
+.vcd-app.light {
+  --vr-dropdown-bg: #ffffff;
+  --vr-dropdown-border: #e4ebe6;
+  --vr-dropdown-text: #17251c;
+  --vr-dropdown-muted: #718077;
+  --vr-dropdown-hover: #f0f6f2;
+  --vr-dropdown-icon-bg: #f1f5f2;
+  --vr-dropdown-divider: #e9eeea;
+  --vr-dropdown-shadow: rgba(15, 45, 25, 0.12);
+  --vr-dropdown-green: #168447;
+  --vr-dropdown-danger: #dc2626;
+}
+
+/* ==========================================
+   03. PROFILE CONTAINER
+========================================== */
+
+.vad-profile-dropdown,
+.vcd-profile-dropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   04. DROPDOWN MENU
+========================================== */
+
+.vad-app .vad-dropdown-menu,
+.vcd-app .vcd-dropdown-menu {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  width: 260px;
+  min-width: 0;
+  max-width: calc(100vw - 32px);
+
+  padding: 10px;
+
+  background: var(--vr-dropdown-bg);
+  border: 1px solid var(--vr-dropdown-border);
+  border-radius: 16px;
+
+  box-shadow:
+    0 15px 40px var(--vr-dropdown-shadow),
+    0 3px 10px rgba(0, 0, 0, 0.03);
+
+  transform-origin: top right;
+
+  animation: vrProfileDropdownEnter 220ms
+    cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================
+   05. PROFILE HEADER
+========================================== */
+
+.vad-app .vad-dropdown-header,
+.vcd-app .vcd-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+
+  padding: 12px 8px 14px;
+
+  background: transparent;
+  border: none;
+}
+
+/* Profile information */
+
+.vad-dropdown-header > div:last-child,
+.vcd-dropdown-header > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.vad-dropdown-header strong,
+.vcd-dropdown-header strong {
+  display: block;
+
+  margin: 0 0 4px;
+
+  color: var(--vr-dropdown-text);
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vad-dropdown-header p,
+.vcd-dropdown-header p,
+.vad-dropdown-header small,
+.vcd-dropdown-header small {
+  display: block;
+
+  margin: 0;
+
+  color: var(--vr-dropdown-muted);
+
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   06. PROFILE AVATAR
+========================================== */
+
+.vad-dropdown-header .vad-avatar,
+.vcd-dropdown-header .vcd-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: 750;
+
+  box-shadow: none;
+}
+
+/* ==========================================
+   07. ROLE BADGE
+========================================== */
+
+.vad-dropdown-header .vad-admin-badge,
+.vcd-dropdown-header .vcd-member-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin-top: 6px;
+  padding: 3px 7px;
+
+  background: rgba(34, 197, 94, 0.07);
+  border: 1px solid rgba(34, 197, 94, 0.12);
+  border-radius: 6px;
+
+  color: var(--vr-dropdown-green);
+
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.vad-dropdown-header .vad-admin-badge svg,
+.vcd-dropdown-header .vcd-member-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ==========================================
+   08. DIVIDER
+========================================== */
+
+.vad-app .vad-dropdown-divider,
+.vcd-app .vcd-dropdown-divider {
+  width: auto;
+  height: 1px;
+  min-height: 1px;
+
+  margin: 5px 3px;
+
+  background: var(--vr-dropdown-divider);
+  border: none;
+}
+
+/* ==========================================
+   09. REMOVE UNNECESSARY LABEL
+========================================== */
+
+.vad-dropdown-menu .vad-dropdown-label,
+.vcd-dropdown-menu .vcd-dropdown-label {
+  display: none;
+}
+
+/* ==========================================
+   10. DROPDOWN MENU ITEMS
+========================================== */
+
+.vad-app .vad-dropdown-item,
+.vcd-app .vcd-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  margin: 0;
+  padding: 8px 10px;
+
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  color: var(--vr-dropdown-text);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.5;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+/* ==========================================
+   11. ITEM TEXT
+========================================== */
+
+.vad-dropdown-item strong,
+.vcd-dropdown-item strong {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: inherit;
+
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  white-space: nowrap;
+}
+
+/* Hide unnecessary descriptions */
+
+.vad-dropdown-item small,
+.vcd-dropdown-item small,
+.vad-dropdown-item p,
+.vcd-dropdown-item p {
+  display: none !important;
+}
+
+/* Keep text and arrow properly separated */
+
+.vad-dropdown-item > div:not(.vad-dropdown-icon),
+.vcd-dropdown-item > div:not(.vcd-dropdown-icon) {
+  flex: 1;
+  min-width: 0;
+}
+
+.vad-dropdown-item > span:not(.vad-dropdown-icon),
+.vcd-dropdown-item > span:not(.vcd-dropdown-icon) {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================
+   12. MENU ICONS
+========================================== */
+
+.vad-app .vad-dropdown-icon,
+.vcd-app .vcd-dropdown-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex: 0 0 32px;
+
+  background: var(--vr-dropdown-icon-bg);
+  border: none;
+  border-radius: 8px;
+
+  color: var(--vr-dropdown-muted);
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.vad-dropdown-icon svg,
+.vcd-dropdown-icon svg {
+  width: 16px;
+  height: 16px;
+
+  stroke-width: 1.8;
+}
+
+/* Right arrow */
+
+.vad-dropdown-item > svg:last-child,
+.vcd-dropdown-item > svg:last-child {
+  width: 14px;
+  height: 14px;
+
+  flex-shrink: 0;
+
+  margin-left: auto;
+
+  color: var(--vr-dropdown-muted);
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+/* ==========================================
+   13. HOVER EFFECT
+========================================== */
+
+.vad-app .vad-dropdown-item:hover,
+.vcd-app .vcd-dropdown-item:hover {
+  background: var(--vr-dropdown-hover);
+
+  color: var(--vr-dropdown-green);
+}
+
+.vad-dropdown-item:hover .vad-dropdown-icon,
+.vcd-dropdown-item:hover .vcd-dropdown-icon {
+  background: rgba(34, 197, 94, 0.1);
+
+  color: var(--vr-dropdown-green);
+}
+
+.vad-dropdown-item:hover > svg:last-child,
+.vcd-dropdown-item:hover > svg:last-child {
+  color: var(--vr-dropdown-green);
+
+  transform: translateX(2px);
+}
+
+.vad-dropdown-item:active,
+.vcd-dropdown-item:active {
+  transform: scale(0.98);
+}
+
+.vad-dropdown-item:focus-visible,
+.vcd-dropdown-item:focus-visible {
+  outline: 2px solid var(--vr-dropdown-green);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   14. LOGOUT BUTTON
+========================================== */
+
+.vad-app .vad-dropdown-item.danger,
+.vcd-app .vcd-dropdown-item.danger {
+  color: var(--vr-dropdown-danger);
+}
+
+.vad-dropdown-item.danger .vad-dropdown-icon,
+.vcd-dropdown-item.danger .vcd-dropdown-icon {
+  background: rgba(239, 68, 68, 0.07);
+
+  color: var(--vr-dropdown-danger);
+}
+
+.vad-app .vad-dropdown-item.danger:hover,
+.vcd-app .vcd-dropdown-item.danger:hover {
+  background: rgba(239, 68, 68, 0.07);
+
+  color: var(--vr-dropdown-danger);
+}
+
+.vad-dropdown-item.danger:hover .vad-dropdown-icon,
+.vcd-dropdown-item.danger:hover .vcd-dropdown-icon {
+  background: rgba(239, 68, 68, 0.12);
+
+  color: var(--vr-dropdown-danger);
+}
+
+/* Remove logout arrow */
+
+.vad-dropdown-item.danger > svg:last-child,
+.vcd-dropdown-item.danger > svg:last-child {
+  display: none;
+}
+
+/* ==========================================
+   15. DROPDOWN ANIMATION
+========================================== */
+
+@keyframes vrProfileDropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   16. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+  .vad-app .vad-dropdown-menu,
+  .vcd-app .vcd-dropdown-menu {
+    width: 245px;
+    max-width: calc(100vw - 24px);
+
+    padding: 8px;
+
+    border-radius: 14px;
+  }
+
+  .vad-app .vad-dropdown-item,
+  .vcd-app .vcd-dropdown-item {
+    min-height: 48px;
+
+    padding: 8px 10px;
+  }
+
+  .vad-dropdown-header,
+  .vcd-dropdown-header {
+    padding: 10px 7px 12px;
+  }
+}
+
+/* ==========================================
+   17. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .vad-dropdown-menu,
+  .vcd-dropdown-menu,
+  .vad-dropdown-item,
+  .vcd-dropdown-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
